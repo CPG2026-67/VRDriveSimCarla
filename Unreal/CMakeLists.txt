@@ -280,22 +280,41 @@ set (
 )
 
 foreach (DEF_FILE ${CARLA_UNREAL_DEF_FILES})
-  list (
-    APPEND
-    CARLA_UNREAL_CONFIGURE_COMMANDS
-    COMMAND
-      ${CMAKE_COMMAND}
-    ARGS
-      -E create_symlink
-      ${CMAKE_CURRENT_BINARY_DIR}/${DEF_FILE}
-      ${CARLA_UE_CARLA_PATH}/${DEF_FILE}
-    COMMAND
-      ${CMAKE_COMMAND}
-    ARGS
-      -E create_symlink
-      ${CMAKE_CURRENT_BINARY_DIR}/${DEF_FILE}
-      ${CARLA_UE_CARLA_TOOLS_PATH}/${DEF_FILE}
-  )
+  if (WIN32)
+    list (
+      APPEND
+      CARLA_UNREAL_CONFIGURE_COMMANDS
+      COMMAND
+        ${CMAKE_COMMAND}
+      ARGS
+        -E copy_if_different
+        ${CMAKE_CURRENT_BINARY_DIR}/${DEF_FILE}
+        ${CARLA_UE_CARLA_PATH}/${DEF_FILE}
+      COMMAND
+        ${CMAKE_COMMAND}
+      ARGS
+        -E copy_if_different
+        ${CMAKE_CURRENT_BINARY_DIR}/${DEF_FILE}
+        ${CARLA_UE_CARLA_TOOLS_PATH}/${DEF_FILE}
+    )
+  else ()
+    list (
+      APPEND
+      CARLA_UNREAL_CONFIGURE_COMMANDS
+      COMMAND
+        ${CMAKE_COMMAND}
+      ARGS
+        -E create_symlink
+        ${CMAKE_CURRENT_BINARY_DIR}/${DEF_FILE}
+        ${CARLA_UE_CARLA_PATH}/${DEF_FILE}
+      COMMAND
+        ${CMAKE_COMMAND}
+      ARGS
+        -E create_symlink
+        ${CMAKE_CURRENT_BINARY_DIR}/${DEF_FILE}
+        ${CARLA_UE_CARLA_TOOLS_PATH}/${DEF_FILE}
+    )
+  endif ()
 endforeach ()
 
 add_custom_command (
@@ -335,6 +354,7 @@ carla_add_custom_target (
     CarlaUnreal
     ${UE_SYSTEM_NAME}
     ${CARLA_UNREAL_BUILD_TYPE}
+    -WaitMutex
     -project=${CARLA_UE_PROJECT_PATH}
     -game
     -buildscw
@@ -355,6 +375,7 @@ carla_add_custom_target (
     CarlaUnrealEditor
     ${UE_SYSTEM_NAME}
     ${CARLA_UNREAL_BUILD_TYPE}
+    -WaitMutex
     -project=${CARLA_UE_PROJECT_PATH}
     -game
     -buildscw
