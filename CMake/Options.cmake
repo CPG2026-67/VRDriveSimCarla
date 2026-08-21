@@ -32,6 +32,7 @@ carla_option (
   ON
 )
 
+
 carla_option (
   BUILD_LIBCARLA_TESTS
   "Build LibCarla tests."
@@ -257,6 +258,15 @@ carla_option (
   ${CARLA_UNREAL_PACKAGE_NO_COMPRESSION_DEFAULT}
 )
 
+set (
+  CARLA_MAPS_TO_COOK
+  ""
+  CACHE STRING
+  "Override the cooked map list ('+'-separated full package paths, e.g. \
+\"/Game/Carla/Maps/Town10HD_Opt+/Game/Carla/Maps/Mine_01\"). \
+Empty means use the +MapsToCook list from DefaultGame.ini (cook all maps)."
+)
+
 
 
 # ================================
@@ -268,7 +278,7 @@ carla_option (
 carla_string_option (
   CARLA_BOOST_VERSION
   "Target boost version."
-  1.84.0
+  1.90.0
 )
 
 carla_string_option (
