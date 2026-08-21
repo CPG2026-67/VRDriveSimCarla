@@ -29,8 +29,17 @@ public class CarlaUnreal : ModuleRules
 			"Core",
 			"CoreUObject",
 			"Engine",
-			"InputCore"
+            "InputCore",
+            "EnhancedInput",
+            "ChaosVehicles",
+            "XRBase",
+            "Foliage"
 		});
+
+        PrivateDependencyModuleNames.AddRange(new string[]
+        {
+			"HeadMountedDisplay"
+        });
 
 		if (Target.Type == TargetType.Editor)
             PublicDependencyModuleNames.Add("UnrealEd");

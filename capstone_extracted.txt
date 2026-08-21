@@ -1,0 +1,403 @@
+
+
+===== PAGE 1 =====
+
+VR-Operated Driving Simulator (Training System) 
+Capstone Project Proposal 
+Submitted by: 
+(102303187) Krish Rally 
+(102303754) Ikansh Mahajan 
+(102317182) Ruhaan Khanna 
+(102317183) Ayush Chaudhry 
+(102323043) Gaurang Gupta 
+ 
+BE Third Year - COE 
+CPG No. 67 
+Under the Mentorship of 
+Dr. Prashant Singh Rana 
+ Assistant Professor  
+Dr. Shabnam Bawa 
+Assistant Professor (Contractual-II) 
+ 
+ 
+Computer Science and Engineering Department 
+Thapar Institute of Engineering and Technology, Patiala 
+March 2026  
+
+
+===== PAGE 2 =====
+
+Page 2 of 16 
+ 
+TABLE OF CONTENTS 
+ 
+Mentor Consent Form 3  
+Project Overview 4  
+Problem Statement 5  
+Need Analysis 5  
+Literature Survey 6  
+Objectives 9  
+Methodology 10  
+Work Plan 11  
+Project Outcomes & Individual Roles 12  
+Course Subjects 13  
+References 14  
+ 
+  
+
+===== PAGE 3 =====
+
+Page 3 of 16 
+ 
+Mentor Consent Form 
+I hereby agree to be the mentor of the following Capstone Project Team  
+Project Title:  
+Roll No Name Signatures 
+102323043 Gaurang Gupta  
+102303187 Krish Rally  
+102303754 Ikansh Mahajan   
+102317182 Ruhaan Khanna  
+102317183 Ayush Chaudhry  
+ 
+NAME of Mentor:  Dr. Prashant Singh Rana 
+SIGNATURE of Mentor: 
+ 
+ 
+NAME of Co-Mentor(if any):  Dr. Shabnam Bawa 
+SIGNATURE of Co-Mentor:  
+
+
+===== PAGE 4 =====
+
+Page 4 of 16 
+ 
+ 
+ 
+  
+
+===== PAGE 5 =====
+
+Page 5 of 16 
+ 
+Project Overview 
+Significant challenges are presented to beginners learning to drive in real-world 
+traffic, primarily by the fear of accidents and the intense pressure of navigating live 
+traffic situations. Furthermore, limited practice time is offered by traditional driving 
+schools, leaving a gap for safe, realistic environments where new drivers' skills can be 
+confidently honed. To address these critical needs, the development of an affordable, 
+more immersive Virtual Reality (VR) driving simulator is proposed by this project, 
+designed to provide safe, effective practice. 
+ 
+The core of the proposed VR driving simulator is reliant upon the integration of 
+physical driving hardware (specifically a steering wheel, pedals, and a gear shifter) to 
+ensure seamless and realistic user control. On the software side, the system will 
+leverage the CARLA open-source simulation platform to handle accurate vehicle 
+dynamics and complex traffic scenarios, while high-quality, immersive VR rendering 
+will be delivered by Unreal Engine. A training environment that is highly realistic, 
+easily adaptable, and more cost-effective than traditional instruction methods is aimed 
+at through this technical combination. 
+ 
+A standout feature aimed for integration is an AI-powered instructor driven by a Large 
+Language Model (LLM). This AI instructor shall continuously monitor critical driving 
+behaviours using an advanced event detection system that identifies actions such as 
+speeding, improper lane discipline, running red lights, collisions, and abrupt braking. 
+Based on these real-time detections, context-aware guidance and personalised, voice-
+based feedback will be provided directly to users within the VR environment, enabling 
+non-distracting instruction and immediate coaching. 
+  
+
+===== PAGE 6 =====
+
+Page 6 of 16 
+ 
+Problem Statement 
+Realistic environments for vehicle control and traffic scenarios are provided by 
+existing driving simulators, but intelligent, adaptive guidance for users is lacked by 
+them. Immersion is improved by VR-based systems, yet they are often limited to 
+predefined scenarios without personalized feedback. Similarly, current AI-based 
+driver assistance systems are focused on reactive warnings rather than proactive 
+training. 
+A need for an integrated system is created that combines realistic simulation, 
+immersive virtual reality, physical driving controls, and an intelligent instructor 
+capable of providing real-time, context-aware guidance to enhance driver training. 
+Need Analysis 
+Driver error is recognized as the primary cause of most traffic accidents, leading to the 
+need for a focus on the most crucial aspect that is often neglected: driver training. 
+Traditional methods are characterized by static instruction and limited exposure to 
+hazardous situations, which result in an inadequate preparation of learners for the 
+complexities of real-world driving, particularly in densely populated metropolitan 
+areas. Although supervised on-road training is viewed as valuable, it is constrained by 
+safety concerns, instructor availability, costs, and the inability to systematically expose 
+learners to rare yet critical situations, such as emergency maneuvers or adverse weather 
+conditions. 
+This capstone project is aimed at addressing the need for scalable, safe, and adaptive 
+driver training through the integration of knowledge on virtual reality simulation and 
+large language models (LLMs) with intelligent, real-time instruction. Existing 
+technologies are currently operating in isolation: driving simulators provide realistic 
+environments but lack personalized guidance, while artificial intelligence systems offer 
+instructional capabilities that are not integrated into active driving contexts. By unifying 
+these isolated domains, training effectiveness may be enhanced, on-road risks during 
+training may be reduced, accessibility can be increased through affordable consumer 
+hardware, and measurable performance insights can be provided.  
+
+===== PAGE 7 =====
+
+Page 7 of 16 
+ 
+Literature Survey 
+Despite the demonstrated effectiveness of simulation-based driver training and the 
+growing capabilities of artificial intelligence in education, current driving instruction 
+systems remain fragmented across isolated technological domains. This has motivated 
+increasing interest in integrated, adaptive systems capable of delivering real-time 
+instructional feedback during active driving tasks. A systematic review of existing 
+research is thus presented across four critical themes: ADAS systems, LLM-based 
+instruction, VR training frameworks, and driving simulator platforms. Highlighted 
+below are the current capabilities, fundamental limitations, and evidence for the need 
+for unified architectures that combine immersive simulation, intelligent pedagogy, and 
+adaptive real-time feedback. 
+1. ADAS Systems 
+• DriveWise detects collision events and generates post-hoc lessons rather than 
+providing in-the-moment teaching[1] 
+• SMART VR injects hazards for training scenario generation, but does not 
+implement instructional ADAS alerts[2] 
+• SafeRoadEdu employs vision-language models with CARLA for safety 
+education content generation, yet remains a development tool rather than an 
+integrated instructional ADAS [3] 
+• Limitation: Detection and hazard injection provoke learning retrospectively 
+rather than delivering continuous, instructional feedback during active driving 
+[1][2][3] 
+2. LLM-Based Systems 
+• Costa et al. developed an LLM conversational coach that improved performance 
+metrics in post-lap review sessions, but feedback occurs after driving rather than 
+during active tasks[4] 
+• PerVRML successfully integrates ChatGPT for personalised VR learning with 
+measurable outcomes, though in machine learning education contexts rather 
+than driving simulation[5] 
+
+===== PAGE 8 =====
+
+Page 8 of 16 
+ 
+• SafeRoadEdu proposes vision-language architectures for CARLA-based lesson 
+generation, positioning this as prospective work rather than deployed 
+integration[3] 
+• Limitation: While these systems show that LLM-driven personalisation and 
+conversational feedback are technically feasible and pedagogically valuable, 
+none embed continuous conversational tutoring within live driving simulation 
+environments[3][4][5] 
+3. VR Training Systems 
+• Traditional interface studies manipulate predefined environmental variables to 
+assess attention and performance, yielding design insights but no closed-loop 
+intelligent feedback[6] 
+• PerVRML demonstrates that LLM-augmented VR environments can deliver 
+adaptive personalisation and improved learning outcomes in educational 
+settings, though not yet applied to driving safety training[5] 
+• SMART VR framework represents a more advanced approach, implementing 
+AI-driven hazard generation, physiological monitoring, and dynamic scenario 
+injection in a CARLA+Unreal pipeline[2] 
+• Limitation: Current landscape is a spectrum from static, experiment-focused 
+VR studies to prototype adaptive systems that remain domain-limited or require 
+validation[2][5][6] 
+4. Driving Simulators 
+• DriveCoach layers AI tutoring atop CARLA to deliver skill assessment and 
+personalised coaching[7] 
+• DriveWise constructs personalised lessons from CARLA simulation data 
+combined with eye-tracking risk analysis[1] 
+• Virtual Driving Instructor lesson generator creates adaptive content executed in 
+high-fidelity environments[8] 
+• SMART VR couples CARLA scene modelling with configurable hazard 
+injection engines[2] 
+
+===== PAGE 9 =====
+
+Page 9 of 16 
+ 
+- Architecture followed: Across these implementations, personalisation and pedagogy 
+are consistently architected as modular overlays consuming simulator telemetry rather 
+than integrated simulator features[1][2][7][8] 
+5. Identifying Research Gaps 
+1. Components exist in isolation: Conversational post-drive systems, VR 
+experimental studies, dynamic hazard engines, and high-fidelity simulators 
+operate as distinct research trajectories rather than unified architectures.[2][4][6][7] 
+2. Limited integration: Several works layer personalisation atop simulators, 
+including VDI, DriveCoach, DriveWise, and lesson generator systems. These 
+represent modular extensions rather than validated, continuous in-drive 
+instruction pipelines.[1][7][8][9] 
+3. Critical tutoring gap: Insufficient evidence exists for systems that embed LLM 
+conversational tutoring into real-time simulation, treat ADAS alerts as 
+instructional rather than reactive, or unify immersive VR with adaptive 
+intelligent feedback in closed-loop operation. 
+6. Conclusions 
+a. Existing systems work in isolation and lack adaptive, real-time training with 
+intelligent feedback 
+b. Despite progress in individual domains (ADAS detection, LLM reasoning, VR 
+immersion, and simulator realism) no mature, integrated solution delivers 
+adaptive, real-time driving instruction across perception, decision, and language 
+modalities.[1][2][4][6][7][8]  
+
+===== PAGE 10 =====
+
+Page 10 of 16 
+ 
+Objectives 
+1. Develop a VR-based driving simulation system that delivers immersive, 
+realistic driving experiences using a simulation engine. 
+2. Integrate physical driving hardware (steering wheel, pedals, and shifter) to 
+replicate real-world driving controls. 
+3. Design and implement an AI-based instructor that delivers real-time guidance, 
+feedback, and post-session analysis. 
+4. Create an adaptive training framework that adjusts difficulty and instructions 
+based on the evaluated user’s performance. 
+Methodology 
+Step 1: User inputs via steering wheel, pedals, shifter 
+ Physical USB driving hardware provides real-world control input with calibration for 
+deadzones and sensitivity. 
+Step 2: Inputs processed by Input Service → CARLA simulation 
+ Python-based service normalizes control values (throttle, steer, brake) and forwards 
+commands to CARLA via its API. 
+Step 3: CARLA generates real-time vehicle state data 
+The simulator handles physics, traffic AI, and environment rendering in synchronous 
+mode for deterministic frame timing. 
+Step 4: Data streamed to backend via WebSocket/ZMQ 
+High-frequency telemetry stream publishes vehicle state and world data to downstream 
+consumers. 
+Step 5: Event detection + rule engine identifies driving errors 
+ Middleware analyzes telemetry to detect collisions, lane departures, speed violations, 
+and other infractions. 
+Step 6: LLM generates natural feedback 
+ Context-aware language model produces personalized instruction based on detected 
+events and driving performance. 
+
+===== PAGE 11 =====
+
+Page 11 of 16 
+ 
+Step 7: Feedback delivered via VR interface + voice output 
+ Unreal VR Frontend renders to Meta Quest 3. 
+Step 8: Data logged for analysis and reporting 
+ Telemetry captured for post-session analytics, progress tracking, and adaptive 
+difficulty adjustment. 
+ 
+
+
+===== PAGE 12 =====
+
+Page 12 of 16 
+ 
+Work Plan 
+The system captures physical hardware inputs (steering wheel, pedals, shifter), feeds 
+them into CARLA for simulation, syncs the state to Unreal Engine for VR rendering 
+on Meta Quest 3, and uses an LLM-based AI instructor to deliver real-time voice 
+feedback and adaptive guidance based on live driving behavior. 
+ 
+ 
+•  
+ 
+ 
+  
+
+
+===== PAGE 13 =====
+
+Page 13 of 16 
+ 
+Project Outcomes & Individual Roles 
+1. Functional VR driving simulator with CARLA streamed to Meta Quest 3 across 
+2 driving scenarios (urban navigation and adverse weather). 
+2. Integrated hardware control system supporting 3 physical input devices 
+(steering wheel, pedals, shifter) with calibrated mapping 
+3. AI instructor module delivering voice guidance covering 4 instruction types 
+(speed, lane position, hazard response, maneuver feedback), plus automated 
+post-session reports with 5 performance metrics. 
+4. Adaptive training with 2 difficulty levels (beginner, advanced). 
+5. Validated complete system demonstrated through 4 documented test sessions, 
+including 1 full 5-minute demonstration video and comprehensive technical 
+documentation (architecture, setup guide, API reference). 
+Roles:- 
+• Gaurang Gupta: VR Engineer 
+• Krish Rally: Backend Engineer (python)  
+• Ikansh Mahajan: Hardware Integration (python) 
+• Ruhaan Khanna: LLM Engineer 
+• Ayush Chaudhry: LLM Engineer 
+ 
+ 
+ 
+ 
+ 
+ 
+
+===== PAGE 14 =====
+
+Page 14 of 16 
+ 
+Course Subjects 
+• Deep Learning(UCS761) 
+• Machine Learning(UML501) 
+• Image Processing(UCS615) 
+• Software Engineering(UCS503) 
+• Data Science (URA401) 
+• Applied Artificial Intelligence (URA501) 
+• Python Programming (URA302) 
+• Computer Visioin (UCS532) 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+===== PAGE 15 =====
+
+Page 15 of 16 
+ 
+REFERENCES 
+ 
+ 
+[8] J. F. R. Bjørnland, Y. Gedde, J. Rehm, I. Reshodko, and O. E. Gundersen, 2024. 
+"A Virtual Driving Instructor That Generates Personalized Driving Lessons Based on 
+Student Skill Level," DOI: 10.1609/aaai.v38i21.30320. 
+ 
+[6] C. Junhao, C. Xiangpei, H. Bin, and Y. Xian, 2025. "Design of a VR Driving 
+Training Interface Oriented Toward Optimizing Visual Attention Pathways: An 
+Empirical Study Based on Multi-Metric Eye-Tracking," DOI: 
+10.6084/m9.figshare.30265268. 
+ 
+[4] J. Costa, A. Morgan, H. Yasuda, D. Gopinath, and S. Chau, 2025. "From 
+Dashboards to Dialogue: Evaluating a Conversational AI Coach for Performance 
+Driving Skill Development," DOI: 10.1145/3744333.3747811. 
+ 
+[1] W. Gan, M.-S. Dao, and K. Zettsu, 2025. "Simulated Insight, Real-World Impact: 
+Enhancing Driving Safety with CARLA-Simulated Personalized Lessons and Eye-
+Tracking Risk Coaching," DOI: 10.1145/3716553.3757087. 
+ 
+[7] W. Gan, M. Dao, D. V. Nguyen, and I. Sadanori, (meta). "Intelligent Tutoring in a 
+Driving Simulator: Enhancing Driving Proficiency With AI-Driven Skill Assessment 
+and Personalized Coaching Generation," (DriveCoach). 
+ 
+[5] G. Hong, X. Yie-yang, and E. Kasneci, 2025. "PerVRML: ChatGPT-Driven 
+Personalized VR Environments for Machine Learning Education," DOI: 
+10.6084/m9.figshare.29117804.v1. 
+ 
+[2] K. Kwakye, J. Mwakalonge, B. Adams, and S. Ihekweazu, 2025. "SMART VR for 
+Commercial motor vehicles Safety: A Scalable Virtual Reality Framework with AI-
+Driven Hazard Simulation and Physiological Monitoring," DOI: 
+10.54941/ahfe1006905. 
+
+===== PAGE 16 =====
+
+Page 16 of 16 
+ 
+ 
+[9] J. Rehm, I. Reshodko, S. Z. Børresen, and O. E. Gundersen, 2024. "The virtual 
+driving instructor: Multi-agent system collaborating via knowledge graph for scalable 
+driver education," AI Magazine, DOI: 10.1002/aaai.12201. 
+ 
+[3] X. Zhang, X. Chen, and C. Wang, (meta). "SafeRoadEdu: Enhancing Traffic Safety 
+Education with Vision-Language Models." 
+ 
