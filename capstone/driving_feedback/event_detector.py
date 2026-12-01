@@ -1,6 +1,6 @@
 """
 event_detector.py
-Rule-based detection of driving events — no ML, plain thresholds.
+Rule-based detection of driving events, no ML, plain thresholds.
 Comparison-based rules (overspeeding) use the NPC reference; the rest
 (lane departure, harsh braking, aggressive steering, collision) are
 evaluated directly from the player's own telemetry / sensors.
@@ -12,6 +12,16 @@ DEFAULT_THRESHOLDS = {
     "harsh_brake": 0.8,           # brake pedal, 0-1
     "aggressive_steer": 0.7,      # steering, -1 to 1
 }
+
+
+def is_speeding(player_telemetry: dict, npc_reference: dict, margin_kmh: float) -> bool:
+    """
+    Compares the player with nearby traffic only, not the posted limit. So
+    48 km/h beside stopped cars counts as speeding, and 120 km/h in 120 km/h
+    traffic does not.
+    """
+    npc_speed = npc_reference.get("avg_speed")
+    return npc_speed is not None and player_telemetry["speed"] - npc_speed > margin_kmh
 
 
 def detect_events(player_telemetry, npc_reference, collision_flag=False,
@@ -27,10 +37,8 @@ def detect_events(player_telemetry, npc_reference, collision_flag=False,
     if collision_flag:
         events.append("collision")
 
-    if npc_reference.get("avg_speed") is not None:
-        margin = player_telemetry["speed"] - npc_reference["avg_speed"]
-        if margin > t["overspeed_margin_kmh"]:
-            events.append("overspeeding")
+    if is_speeding(player_telemetry, npc_reference, t["overspeed_margin_kmh"]):
+        events.append("overspeeding")
 
     if abs(player_telemetry["lane_offset"]) > t["lane_departure_m"]:
         events.append("lane_departure")

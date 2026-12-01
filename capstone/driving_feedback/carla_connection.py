@@ -1,10 +1,18 @@
 """
 carla_connection.py
 Handles connecting to the CARLA simulator and accessing the world / player vehicle.
-Does NOT modify NPC behavior — CARLA's Traffic Manager drives them as-is.
+Does NOT modify NPC behavior, CARLA's Traffic Manager drives them as-is.
 """
 
 import carla
+
+
+def find_heroes(world: carla.World) -> list:
+    """Return every vehicle tagged role_name=hero."""
+    return [
+        v for v in world.get_actors().filter("vehicle.*")
+        if v.attributes.get("role_name") == "hero"
+    ]
 
 
 class CarlaConnection:
@@ -29,29 +37,18 @@ class CarlaConnection:
         self.traffic_manager = self.client.get_trafficmanager(tm_port)
         return self.traffic_manager
 
-    def find_player_vehicle(self, role_name="hero"):
+    def find_player_vehicle(self) -> carla.Vehicle:
         """
-        Looks for a vehicle actor tagged with role_name (CARLA convention for
-        the player-controlled car). Falls back to the first vehicle actor
-        found if no role_name match exists.
+        Finds the hero, the same car the VR pawn attaches to. Never falls
+        back to another vehicle, since that could score an NPC's driving.
         """
-        actors = self.world.get_actors().filter("vehicle.*")
-
-        for actor in actors:
-            if actor.attributes.get("role_name") == role_name:
-                self.player = actor
-                return self.player
-
-        if len(actors) > 0:
-            print("[CarlaConnection] No actor with role_name='hero' found, "
-                  "using first vehicle actor instead.")
-            self.player = actors[0]
-            return self.player
-
-        raise RuntimeError(
-            "No vehicle actors found in the world. Make sure the player "
-            "car has spawned before running main.py."
-        )
+        heroes = find_heroes(self.world)
+        if len(heroes) != 1:
+            raise RuntimeError(
+                f"Expected one vehicle with role_name=hero, found {len(heroes)}."
+            )
+        self.player = heroes[0]
+        return self.player
 
     def get_all_vehicles(self):
         return list(self.world.get_actors().filter("vehicle.*"))

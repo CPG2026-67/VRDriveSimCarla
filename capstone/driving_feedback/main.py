@@ -14,6 +14,7 @@ Run modes:
 import csv
 import time
 import argparse
+from typing import List, Optional
 
 from carla_connection import CarlaConnection
 from telemetry import get_player_telemetry
@@ -29,7 +30,7 @@ LOG_PATH = "session_log.csv"
 # longer need to pass a single fixed NPC_RADIUS here.
 
 
-def main():
+def main(argv: Optional[List[str]] = None) -> None:
     parser = argparse.ArgumentParser(description="CARLA driving-behavior feedback system")
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=2000)
@@ -38,7 +39,7 @@ def main():
     parser.add_argument("--no-voice", action="store_true")
     parser.add_argument("--print-only", action="store_true",
                          help="Milestone-1 mode: just print telemetry, skip popup/voice/logging")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
 
     connection = CarlaConnection(host=args.host, port=args.port)
     world = connection.connect()
@@ -50,9 +51,7 @@ def main():
     def on_collision(event):
         collision_flags["hit"] = True
 
-    if not args.print_only:
-        connection.attach_collision_sensor(on_collision)
-
+    collision_sensor = None
     feedback = None
     log_file = None
     writer = None
@@ -65,6 +64,7 @@ def main():
             "lane_offset", "steering", "brake", "throttle", "events",
         ])
         writer.writeheader()
+        collision_sensor = connection.attach_collision_sensor(on_collision)
 
     start_time = time.time()
     print("[main] Starting session. Ctrl+C to stop early.")
@@ -125,6 +125,9 @@ def main():
     finally:
         if log_file:
             log_file.close()
+        if collision_sensor is not None and collision_sensor.is_alive:
+            collision_sensor.stop()
+            collision_sensor.destroy()
 
     if not args.print_only:
         duration = time.time() - start_time

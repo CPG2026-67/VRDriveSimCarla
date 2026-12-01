@@ -4,6 +4,8 @@ Turns detected events into a popup message and (optionally) speech.
 Voice uses pyttsx3, which runs fully offline (no API key / internet needed).
 """
 
+import queue
+import threading
 import time
 
 EVENT_MESSAGES = {
@@ -39,15 +41,25 @@ class FeedbackManager:
         self.use_voice = use_voice
         self.use_popup = use_popup
         self._last_fired = {}
-        self._tts_engine = None
+        # Only one message can wait. The rest are text only, so advice isn't
+        # spoken late. This can drop a collision message; use a priority queue
+        # if that matters.
+        self._speech = queue.Queue(maxsize=1)
 
         if self.use_voice:
-            try:
-                import pyttsx3
-                self._tts_engine = pyttsx3.init()
-            except Exception as e:
-                print(f"[FeedbackManager] Voice disabled — pyttsx3 unavailable: {e}")
-                self.use_voice = False
+            threading.Thread(target=self._speech_worker, daemon=True).start()
+
+    def _speech_worker(self) -> None:
+        """Owns the speech engine, because runAndWait() blocks its thread."""
+        try:
+            import pyttsx3
+            engine = pyttsx3.init()
+            while True:
+                engine.say(self._speech.get())
+                engine.runAndWait()
+        except Exception as e:  # pyttsx3 drivers raise many different errors
+            self.use_voice = False
+            print(f"[FeedbackManager] Voice disabled, text only: {e}")
 
     def _on_cooldown(self, event):
         last = self._last_fired.get(event, 0)
@@ -75,8 +87,10 @@ class FeedbackManager:
         # or an on-screen overlay once the simulator UI hook is wired up.
         print(f"\n⚠️  {message['title']}\n   {message['text']}\n")
 
-    def _speak(self, text):
-        if not self.use_voice or self._tts_engine is None:
+    def _speak(self, text: str) -> None:
+        if not self.use_voice:
             return
-        self._tts_engine.say(text)
-        self._tts_engine.runAndWait()
+        try:
+            self._speech.put_nowait(text)
+        except queue.Full:
+            pass  # already printed by _show_popup

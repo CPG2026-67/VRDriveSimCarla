@@ -17,17 +17,18 @@ SCORE_PENALTIES = {
 
 def build_report(log_path, duration_seconds):
     counts = {event: 0 for event in SCORE_PENALTIES}
+    previous = set()
 
     with open(log_path, newline="") as f:
         reader = csv.DictReader(f)
         for row in reader:
-            events = row.get("events", "")
-            if not events:
-                continue
-            for event in events.split("|"):
-                event = event.strip()
+            # Rows are logged about 10 times a second, so count an event when
+            # it starts, not on every row it lasts.
+            current = {e.strip() for e in (row.get("events") or "").split("|")}
+            for event in current - previous:
                 if event in counts:
                     counts[event] += 1
+            previous = current
 
     score = 100
     for event, count in counts.items():
