@@ -41,28 +41,35 @@ targets only, and never cite them to an evaluator as a promised deliverable.
 7. Testing and evaluation
 8. Final deployment and documentation
 
-Current position: early phase 3/4. CARLA-side scaffolding and initial Unreal
-VR pawn exist. Hardware (phase 2) and AI instructor (phase 5) have not
-started in code yet.
+Current position: phases 3 to 5 are partly done. Traffic and rule-based
+feedback work together on stock CARLA 0.9.15. The VR pawn has been changed to
+use the same hero car, but that change hasn't been compiled. Hardware (phase 2)
+and the LLM part of phase 5 haven't started.
 
 ## Implemented vs. pending
 
 | Area | Status | Where |
 |---|---|---|
 | NPC traffic spawner (autopilot vehicles, hero-safe) | Done | `PythonAPI/examples/spawn_vehicles.py` |
-| VR pawn scaffolding (HMD camera, Enhanced Input actions, possesses a CARLA vehicle) | Done | `Unreal/CarlaUnreal/Source/CarlaUnreal/VRDrivePawn.{h,cpp}` |
-| DriveSim game mode (default pawn points to `BP_User` Blueprint) | Done | `Unreal/CarlaUnreal/Source/CarlaUnreal/DriveSim/DriveSimGameMode.{h,cpp}` |
+| VR pawn (HMD camera, Enhanced Input actions, attaches to the `role_name:hero` car, even if it spawns late) | Written, but the hero changes haven't been compiled or run | `Unreal/CarlaUnreal/Source/CarlaUnreal/VRDrivePawn.{h,cpp}` |
+| DriveSim game mode (default pawn points to `BP_User` Blueprint) | C++ written. `BP_User`, `BP_CarlaGameMode` and the input assets are missing | `Unreal/CarlaUnreal/Source/CarlaUnreal/DriveSim/DriveSimGameMode.{h,cpp}` |
 | Windows launch tooling | Done | `Util/Launch-Carla.cmd`, `Util/Track-UnrealLaunchLogs.ps1` |
 | WASD cockpit-cam driving demo | Documented but not committed: `Docs/capstone_vr_training_mvp.md` describes `PythonAPI/examples/vr_drive_wasd.py`, which does not exist in this repo yet | n/a |
 | Physical hardware input service (wheel/pedals/shifter calibration) | Not started | n/a |
 | Telemetry stream (ZMQ/WebSocket) | Not started | n/a |
-| Event detection / rule engine | Not started | n/a |
-| LLM instructor plus voice output | Not started | n/a |
+| Combined session (one hero, NPC traffic, feedback, cleanup) | Tested on stock CARLA 0.9.15 with scripted driving. Not tested on our 0.10 build or in VR | `capstone/driving_feedback/run_session.py` |
+| Event detection / rule engine | Five rules: NPC-relative speeding, lane departure, harsh braking, sharp steering and collision. Lane, braking and steering events fired in the live test. No red-light rule, and speeding ignores the posted limit | `capstone/driving_feedback/event_detector.py` |
+| LLM instructor plus voice output | No LLM. Fixed text works. Speech runs on its own thread, tested only with a fake engine, and plays on the PC | `capstone/driving_feedback/feedback.py` |
 | Quest 3 VR streaming (vs. desktop preview) | Not started | n/a |
 | Adaptive difficulty | Not started | n/a |
-| Data logging / post-session reports | Not started | n/a |
+| Data logging / post-session reports | CSV log, score and five event counts work. Each continuous event counts once. Not yet compared with the five promised metrics | `capstone/driving_feedback/report.py` |
 
-If you're picking up work here: the honest next step is either (a) commit
+Synchronous mode isn't turned on by the combined session, so don't claim
+deterministic sessions. The main integration test is still to build the pawn,
+press Play, start a session, and check that Unreal's `[INPUT]` values match the
+CSV. That needs the Unreal engine and the DriveSim assets.
+
+The MVP doc also needs fixing. Either (a) commit
 the missing `vr_drive_wasd.py` referenced by the MVP doc so that doc stops
 lying, or (b) update the MVP doc to match what's actually committed. Don't
 leave the contradiction in place.

@@ -67,6 +67,18 @@ The novelty is unifying these pieces (sim, immersive VR, real-time LLM
 tutoring); existing systems only do them in isolation. See
 [`capstone/design-rationale.md`](capstone/design-rationale.md).
 
+## This repo combines three others
+
+Team work from three repos is joined here so VR driving and feedback use the
+same car. Make combined changes here, not in the source repos. Each author's
+original commits are in this repo's history.
+
+| Source repo (GitHub org `CPG2026-67`) | Imported commit | What came from it |
+|---|---|---|
+| `VRDriveSimCarla`, `capstone` | `51b18216b` | CARLA base and design docs |
+| `VRDriveSimCarla-Gaurang`, `VRDriveSimCarla` | `f1ca8ad8b` | VR pawn, game mode, NPC spawner, Windows tools |
+| `Carla_Driving`, `main` | `74b82ab14` | Driving feedback, now in `capstone/driving_feedback/` |
+
 ## CRITICAL: this repo is a fork of upstream CARLA
 
 The vast majority of this tree (`LibCarla/`, `PythonAPI/carla/`, most of
@@ -78,7 +90,10 @@ dependency. Everything the capstone team actually owns is listed below.
 | Capstone-owned path | What it is |
 |---|---|
 | `capstone/` | This doc set (README, architecture, design-rationale, status, proposal) |
-| `Unreal/CarlaUnreal/Source/CarlaUnreal/VRDrivePawn.{h,cpp}` | VR pawn: HMD camera plus Enhanced Input driving, possesses a CARLA vehicle |
+| `capstone/driving_feedback/` | Rules, speech, CSV log, report and the `run_session.py` launcher |
+| `pixi.toml`, `pixi.lock`, `docker-compose.yml` | Run and build commands |
+| `Unreal/CarlaUnreal/Content/DriveSim/` | Team Blueprints and input assets. Tracked by Git, but still missing |
+| `Unreal/CarlaUnreal/Source/CarlaUnreal/VRDrivePawn.{h,cpp}` | VR pawn: HMD camera plus Enhanced Input driving. Attaches to the `role_name:hero` car and follows the DReyeVR controller approach |
 | `Unreal/CarlaUnreal/Source/CarlaUnreal/DriveSim/DriveSimGameMode.{h,cpp}` | Game mode; sets default pawn to Blueprint `/Game/DriveSim/BP_User` |
 | `PythonAPI/examples/spawn_vehicles.py` | Spawns N autopilot NPC vehicles; never touches the hero car |
 | `Util/Launch-Carla.cmd` | Windows launch helper (`cmake --build Build --target launch`) |
@@ -88,11 +103,22 @@ dependency. Everything the capstone team actually owns is listed below.
 If you add capstone code, keep it in these islands (or a clearly-named new
 one) and update this table. Don't scatter it into upstream folders.
 
-## Architecture at a glance
+## What runs today
 
-Hardware feeds the Input Service (Python), which drives the CARLA server
-(physics and traffic, synchronous mode), which publishes a telemetry stream
-(ZMQ/WebSocket) into the Simulation Bridge (state sync plus event detection),
+`run_session.py` reuses or spawns one `role_name=hero` car through the CARLA
+API, starts `spawn_vehicles.py`, then runs the feedback loop on the hero. CARLA
+copies the role to the Unreal tag `role_name:hero`, which the VR pawn looks for.
+Python never controls the hero. Its client input would override the pawn's.
+
+The server runs in asynchronous mode, so sessions aren't deterministic. Python
+polls the CARLA API directly, with no ZMQ/WebSocket bridge, and speech plays on
+the PC. This is an external client, so don't call it built into the simulator.
+
+## Target architecture
+
+This is the proposed design, not what runs today. Hardware feeds the Input
+Service (Python), which drives the CARLA server (physics and traffic,
+synchronous mode), which publishes a telemetry stream (ZMQ/WebSocket) into the Simulation Bridge (state sync plus event detection),
 which fans out to the Unreal VR frontend (Quest 3), the AI Instructor
 (rules plus LLM, voice output), and the Data Logger (reports). Full 8-step
 pipeline, diagram, and boundary rationale:
@@ -102,6 +128,25 @@ pipeline, diagram, and boundary rationale:
 
 CARLA is a large C++/Unreal build; use the standard CARLA flow, don't
 hand-roll it.
+
+On Linux, run these from the repo root. The stock commands use a prebuilt
+CARLA 0.9.15, so they test the Python side but not our C++:
+
+```bash
+pixi run test             # offline checks
+pixi run stock-server     # wait for it to load
+pixi run stock-driver     # terminal 2, drive the hero
+pixi run stock-session    # terminal 3, add --no-voice without espeak-ng
+pixi run stock-stop
+```
+
+The source build needs access to Epic's private engine repo. Run `image`,
+`fetch-engine`, `fetch-content`, `up`, `build-engine`, `configure`, `build` and
+`install-client` with `pixi run`. Then run `editor`, press Play, and run
+`session`. Keep the engine in `../UnrealEngine5_carla` and never commit it. This
+path hasn't been run yet. `CarlaSetup.sh` needs Ubuntu's `apt`.
+
+The standard CARLA commands are:
 
 ```bash
 # One-time setup (fetches deps, builds). Linux / Windows:
@@ -114,7 +159,7 @@ cmake --build Build --target launch     # Util/Launch-Carla.cmd wraps this on Wi
 python PythonAPI/examples/spawn_vehicles.py -n 30
 ```
 
-- Use a Python 3.11 venv for the PythonAPI examples (per the MVP note).
+- Pixi uses Python 3.10. The MVP note's Windows setup uses a Python 3.11 venv.
 - `Docs/capstone_vr_training_mvp.md` references `PythonAPI/examples/vr_drive_wasd.py`
   as the demo entry point. That script is not yet committed. Treat it as a
   TODO, not a working command. See [`capstone/status.md`](capstone/status.md).
@@ -122,10 +167,11 @@ python PythonAPI/examples/spawn_vehicles.py -n 30
 
 ## Current status
 
-MVP scaffolding only: NPC traffic spawner works, VR pawn and game mode exist
-as Unreal C++ scaffolding, and hardware, LLM instructor, telemetry stream,
-and Quest 3 streaming are not built yet. Honest done-vs-pending breakdown and
-the canonical (proposal PDF) deliverables:
+Traffic, rule-based feedback, logs and reports work together on stock CARLA
+0.9.15. The pawn changes that connect VR to the same hero haven't been compiled,
+and the DriveSim assets are missing. Hardware input, the LLM instructor, the
+telemetry stream and adaptive difficulty are not built yet. Honest
+done-vs-pending breakdown and the canonical (proposal PDF) deliverables:
 [`capstone/status.md`](capstone/status.md).
 
 ## Conventions
