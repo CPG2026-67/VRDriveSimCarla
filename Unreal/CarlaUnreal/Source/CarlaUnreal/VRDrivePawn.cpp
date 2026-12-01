@@ -52,64 +52,14 @@ void AVRDrivePawn::BeginPlay()
 
     UE_LOG(LogVRDrive, Warning, TEXT("===== VRDrivePawn BeginPlay ====="));
 
-    // --- 1. Find or spawn vehicle ---
+    // --- 1. Find the hero. It may be spawned later, so Tick keeps looking. ---
     ResolveTargetVehicle();
-
-    if (!TargetVehicle && VehicleBlueprintClass)
-    {
-        FActorSpawnParameters SpawnParams;
-        SpawnParams.SpawnCollisionHandlingOverride =
-            ESpawnActorCollisionHandlingMethod::AdjustIfPossibleButAlwaysSpawn;
-
-        AActor* SpawnedActor = GetWorld()->SpawnActor<AActor>(
-            VehicleBlueprintClass, GetActorLocation(), GetActorRotation(), SpawnParams);
-
-        if (SpawnedActor)
-        {
-            TargetVehicle = Cast<ACarlaWheeledVehicle>(SpawnedActor);
-            if (TargetVehicle)
-            {
-                UE_LOG(LogVRDrive, Warning, TEXT("[OK] Spawned vehicle: %s"), *TargetVehicle->GetName());
-            }
-            else
-            {
-                UE_LOG(LogVRDrive, Error, TEXT("[FAIL] Spawned actor not ACarlaWheeledVehicle: %s"),
-                    *SpawnedActor->GetClass()->GetName());
-            }
-        }
-    }
-
     if (!TargetVehicle)
     {
-        UE_LOG(LogVRDrive, Error, TEXT("[FAIL] No vehicle found or spawned!"));
-        return;
+        UE_LOG(LogVRDrive, Warning, TEXT("[WAIT] No vehicle tagged %s yet"), *VehicleTag.ToString());
     }
 
-    UE_LOG(LogVRDrive, Warning, TEXT("[OK] TargetVehicle: %s (Class: %s)"),
-        *TargetVehicle->GetName(), *TargetVehicle->GetClass()->GetName());
-
-    // --- 2. Ensure AI controller (DReyeVR approach) ---
-    SetupVehicleAIController();
-
-    // --- 3. Enable sweep wheel collision (matches Python script) ---
-    FVehiclePhysicsControl PhysicsControl = TargetVehicle->GetVehiclePhysicsControl();
-    PhysicsControl.UseSweepWheelCollision = true;
-    TargetVehicle->ApplyVehiclePhysicsControl(PhysicsControl);
-    UE_LOG(LogVRDrive, Warning, TEXT("[OK] UseSweepWheelCollision enabled"));
-
-    // --- 4. Diagnostics ---
-    if (USkeletalMeshComponent* Mesh = TargetVehicle->GetMesh())
-    {
-        UE_LOG(LogVRDrive, Warning, TEXT("[DIAG] SimulatePhysics=%d CollisionEnabled=%d"),
-            Mesh->IsSimulatingPhysics(), (int32)Mesh->GetCollisionEnabled());
-    }
-    if (auto* MC = TargetVehicle->GetVehicleMovementComponent())
-    {
-        UE_LOG(LogVRDrive, Warning, TEXT("[DIAG] MoveComp Active=%d TickEnabled=%d"),
-            MC->IsActive(), MC->IsComponentTickEnabled());
-    }
-
-    // --- 5. Setup player input ---
+    // --- 2. Setup player input (independent of the vehicle) ---
     APlayerController* PC = Cast<APlayerController>(GetController());
     if (!PC)
     {
@@ -138,6 +88,33 @@ void AVRDrivePawn::BeginPlay()
     UE_LOG(LogVRDrive, Warning, TEXT("===== VRDrivePawn BeginPlay Complete ====="));
 }
 
+void AVRDrivePawn::SetupTargetVehicle()
+{
+    UE_LOG(LogVRDrive, Warning, TEXT("[OK] TargetVehicle: %s (Class: %s)"),
+        *TargetVehicle->GetName(), *TargetVehicle->GetClass()->GetName());
+
+    // --- Ensure AI controller (DReyeVR approach) ---
+    SetupVehicleAIController();
+
+    // --- Enable sweep wheel collision (matches Python script) ---
+    FVehiclePhysicsControl PhysicsControl = TargetVehicle->GetVehiclePhysicsControl();
+    PhysicsControl.UseSweepWheelCollision = true;
+    TargetVehicle->ApplyVehiclePhysicsControl(PhysicsControl);
+    UE_LOG(LogVRDrive, Warning, TEXT("[OK] UseSweepWheelCollision enabled"));
+
+    // --- Diagnostics ---
+    if (USkeletalMeshComponent* Mesh = TargetVehicle->GetMesh())
+    {
+        UE_LOG(LogVRDrive, Warning, TEXT("[DIAG] SimulatePhysics=%d CollisionEnabled=%d"),
+            Mesh->IsSimulatingPhysics(), (int32)Mesh->GetCollisionEnabled());
+    }
+    if (auto* MC = TargetVehicle->GetVehicleMovementComponent())
+    {
+        UE_LOG(LogVRDrive, Warning, TEXT("[DIAG] MoveComp Active=%d TickEnabled=%d"),
+            MC->IsActive(), MC->IsComponentTickEnabled());
+    }
+}
+
 void AVRDrivePawn::SetupVehicleAIController()
 {
     // DReyeVR's key insight: the vehicle MUST be possessed by AWheeledVehicleAIController.
@@ -156,7 +133,7 @@ void AVRDrivePawn::SetupVehicleAIController()
         }
         else
         {
-            UE_LOG(LogVRDrive, Warning, TEXT("[WARN] Vehicle has wrong controller: %s — replacing"),
+            UE_LOG(LogVRDrive, Warning, TEXT("[WARN] Vehicle has wrong controller: %s, replacing"),
                 *Existing->GetClass()->GetName());
             Existing->UnPossess();
             Existing->Destroy();
@@ -202,8 +179,11 @@ void AVRDrivePawn::Tick(float DeltaSeconds)
 {
     Super::Tick(DeltaSeconds);
 
-    if (!TargetVehicle)
+    // The hero may not exist yet, or its session may have ended.
+    if (!IsValid(TargetVehicle))
     {
+        TargetVehicle = nullptr;
+        VehicleAI = nullptr;
         ResolveTargetVehicle();
         return;
     }
@@ -261,21 +241,19 @@ void AVRDrivePawn::SetupPlayerInputComponent(UInputComponent* PlayerInputCompone
 
 void AVRDrivePawn::ResolveTargetVehicle()
 {
-    // Search by tag
+    // Only take the tagged hero. Any other vehicle could be an NPC, and the
+    // Python feedback monitors the hero.
     TArray<AActor*> Tagged;
     UGameplayStatics::GetAllActorsWithTag(GetWorld(), VehicleTag, Tagged);
     for (AActor* Actor : Tagged)
     {
-        TargetVehicle = Cast<ACarlaWheeledVehicle>(Actor);
-        if (TargetVehicle) return;
-    }
-
-    // Search by class
-    TArray<AActor*> AllVehicles;
-    UGameplayStatics::GetAllActorsOfClass(GetWorld(), ACarlaWheeledVehicle::StaticClass(), AllVehicles);
-    if (AllVehicles.Num() > 0)
-    {
-        TargetVehicle = Cast<ACarlaWheeledVehicle>(AllVehicles[0]);
+        ACarlaWheeledVehicle* Vehicle = Cast<ACarlaWheeledVehicle>(Actor);
+        if (IsValid(Vehicle))
+        {
+            TargetVehicle = Vehicle;
+            SetupTargetVehicle();
+            return;
+        }
     }
 }
 
@@ -287,7 +265,7 @@ void AVRDrivePawn::ApplyVehicleInput()
     const float FinalSteer = FMath::Clamp(SteerValue, -1.f, 1.f);
     const float FinalBrake = FMath::Clamp(BrakeValue + FMath::Max(0.f, -ThrottleValue), 0.f, 1.f);
 
-    // Build FVehicleControl — same struct used by Python API and DReyeVR
+    // Build FVehicleControl, same struct used by Python API and DReyeVR
     FVehicleControl Control;
     Control.Throttle = FinalThrottle;
     Control.Steer = FinalSteer;
@@ -300,7 +278,7 @@ void AVRDrivePawn::ApplyVehicleInput()
     // Step 1: Buffer the control with User priority (overrides AI)
     TargetVehicle->ApplyVehicleControl(Control, EVehicleInputPriority::User);
 
-    // Step 2: Explicitly flush — sends to BaseMovementComponent->ProcessControl()
+    // Step 2: Explicitly flush, sends to BaseMovementComponent->ProcessControl()
     // The AI controller should also flush on its tick, but we do it here too
     // to guarantee our inputs reach physics THIS frame
     TargetVehicle->FlushVehicleControl();

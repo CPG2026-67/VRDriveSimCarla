@@ -53,11 +53,9 @@ protected:
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Input")
     UInputAction* IA_Handbrake = nullptr;
 
+    // CARLA copies actor attributes to Unreal tags as "key:value" on registration.
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Vehicle")
-    FName VehicleTag = TEXT("PlayerCar");
-
-    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Vehicle")
-    TSubclassOf<AActor> VehicleBlueprintClass;
+    FName VehicleTag = TEXT("role_name:hero");
 
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Vehicle")
     FVector SeatOffset = FVector::ZeroVector;
@@ -80,6 +78,7 @@ private:
     bool bHandbrake = false;
 
     void ResolveTargetVehicle();
+    void SetupTargetVehicle();
     void SetupVehicleAIController();
     void ApplyVehicleInput();
 
