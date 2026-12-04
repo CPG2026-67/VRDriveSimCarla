@@ -1,0 +1,14 @@
+                                   Report Format Guidelines
+1. Type : Single Side, Colored
+2. Paper Size (orientation): A4 (portrait)
+3. Margins: 1” top / bottom / right and 1.5” left
+4. Font Type: Times New Roman
+5. Font Size: 16 bold for chapter names, 14 bold for headings and 12 for normal text
+6. Line Spacing: 1.5 throughout
+7. Page Numbering: Bottom center of page in the format:
+8. Table Content Font: 10
+9. Table and Figure Caption Font: 10
+10. References (The listing of references should be typed 2 spaces below the heading
+“REFERENCES” in single spacing justified. It should be numbered consecutively (in square [
+] brackets, throughout the text and should be collected together in the reference list at the end of
+the report.
