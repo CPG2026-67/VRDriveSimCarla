@@ -54,7 +54,7 @@ over the Software Development Life Cycle (SDLC) and other skills learned
 during the 1st, 2nd, and 3rd years of Computer Engineering. It inculcates
 cross-disciplinary knowledge that can be comfortably criticised and developed
 further, whether as a startup, a patent, or a publication. That's the bar
-this repo is held to. See [`capstone/README.md`](capstone/README.md).
+this repo is held to. See [`Capstone/README.md`](Capstone/README.md).
 
 ## What this is
 
@@ -90,7 +90,7 @@ dependency. Everything the capstone team actually owns is listed below.
 | Capstone-owned path | What it is |
 |---|---|
 | `project/` | Project docs (README, architecture, design-rationale, status, proposal) |
-| `capstone/` | Capstone background (README) |
+| `Capstone/` | Generic capstone wiki: department requirements, no project content |
 | `driving_feedback/` | Rules, speech, CSV log, report and the `run_session.py` launcher |
 | `pixi.toml`, `pixi.lock`, `docker-compose.yml` | Run and build commands |
 | `Unreal/CarlaUnreal/Content/DriveSim/` | Team Blueprints and input assets. Tracked by Git, but still missing |
