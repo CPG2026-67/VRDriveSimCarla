@@ -21,7 +21,7 @@ import carla
 from carla_connection import find_heroes
 from main import main as run_feedback
 
-SPAWN_NPCS = Path(__file__).resolve().parents[2] / "PythonAPI/examples/spawn_vehicles.py"
+SPAWN_NPCS = Path(__file__).resolve().parents[1] / "PythonAPI/examples/spawn_vehicles.py"
 
 
 def get_or_spawn_hero(world: carla.World, model: str) -> Tuple[carla.Vehicle, bool]:

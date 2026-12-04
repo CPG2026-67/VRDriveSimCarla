@@ -77,7 +77,7 @@ original commits are in this repo's history.
 |---|---|---|
 | `VRDriveSimCarla`, `capstone` | `51b18216b` | CARLA base and design docs |
 | `VRDriveSimCarla-Gaurang`, `VRDriveSimCarla` | `f1ca8ad8b` | VR pawn, game mode, NPC spawner, Windows tools |
-| `Carla_Driving`, `main` | `74b82ab14` | Driving feedback, now in `capstone/driving_feedback/` |
+| `Carla_Driving`, `main` | `74b82ab14` | Driving feedback, now in `driving_feedback/` |
 
 ## CRITICAL: this repo is a fork of upstream CARLA
 
@@ -90,7 +90,7 @@ dependency. Everything the capstone team actually owns is listed below.
 | Capstone-owned path | What it is |
 |---|---|
 | `capstone/` | This doc set (README, architecture, design-rationale, status, proposal) |
-| `capstone/driving_feedback/` | Rules, speech, CSV log, report and the `run_session.py` launcher |
+| `driving_feedback/` | Rules, speech, CSV log, report and the `run_session.py` launcher |
 | `pixi.toml`, `pixi.lock`, `docker-compose.yml` | Run and build commands |
 | `Unreal/CarlaUnreal/Content/DriveSim/` | Team Blueprints and input assets. Tracked by Git, but still missing |
 | `Unreal/CarlaUnreal/Source/CarlaUnreal/VRDrivePawn.{h,cpp}` | VR pawn: HMD camera plus Enhanced Input driving. Attaches to the `role_name:hero` car and follows the DReyeVR controller approach |

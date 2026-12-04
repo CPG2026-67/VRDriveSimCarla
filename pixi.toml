@@ -27,8 +27,8 @@ carla = "==0.9.15"
 
 [feature.stock.tasks]
 stock-driver = "mkdir -p Temp && docker compose --profile stock cp stock:/home/carla/PythonAPI/examples/manual_control.py Temp/stock_manual_control.py && python Temp/stock_manual_control.py"
-stock-session = { cmd = "python run_session.py", cwd = "capstone/driving_feedback" }
-test = { cmd = "python -B test_feedback_pipeline.py", cwd = "capstone/driving_feedback" }
+stock-session = { cmd = "python run_session.py", cwd = "driving_feedback" }
+test = { cmd = "python -B test_feedback_pipeline.py", cwd = "driving_feedback" }
 
 # Our CARLA 0.10 source build. Needs access to Epic's private engine repo.
 
@@ -37,7 +37,7 @@ pip = "*"
 
 [feature.ue5.tasks]
 install-client = '''bash -c 'set -- Build/PythonAPI/dist/carla-*.whl; if [ $# -ne 1 ] || [ ! -f "$1" ]; then echo "Expected exactly one wheel in Build/PythonAPI/dist"; exit 1; fi; python -m pip install --force-reinstall --no-deps "$1" && python -c "import carla"' '''
-session = { cmd = "python run_session.py", cwd = "capstone/driving_feedback" }
+session = { cmd = "python run_session.py", cwd = "driving_feedback" }
 
 [target.linux-64.tasks]
 image = "bash Util/Docker/build.sh"
