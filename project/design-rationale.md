@@ -84,7 +84,7 @@ Index, PICO 4, HTC Vive), building VR in Unity instead of Unreal.
 
 Why rejected:
 - Triple-monitor setups don't provide head tracking or stereo depth, which
-  is the core immersion claim of the proposal (see `capstone/README.md`:
+  is the core immersion claim of the proposal (see [`README.md`](README.md):
   the premise is that immersion changes learner behavior, not just field of
   view).
 - Given the 10,000 INR hardware reimbursement cap, online purchases only, a

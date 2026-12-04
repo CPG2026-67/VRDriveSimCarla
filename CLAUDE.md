@@ -5,11 +5,11 @@
 > Every design decision, number, and claim must survive hostile questioning with
 > an explicit alternatives-considered-and-tradeoffs answer on the record.
 > Before defending or changing any architectural choice, read
-> [`capstone/design-rationale.md`](capstone/design-rationale.md).
+> [`project/design-rationale.md`](project/design-rationale.md).
 > Never invent capabilities or metrics the code can't back up; an unsupported
 > claim is worse than an honest "not yet." The canonical scope is the submitted
-> proposal ([`capstone/proposal.pdf`](capstone/proposal.pdf),
-> [`capstone/proposal_extracted.txt`](capstone/proposal_extracted.txt)), not
+> proposal ([`project/proposal.pdf`](project/proposal.pdf),
+> [`project/proposal_extracted.txt`](project/proposal_extracted.txt)), not
 > aspirational notes elsewhere.
 
 ## No AI fingerprints, ever
@@ -65,7 +65,7 @@ streamed through **Unreal Engine** to a **Meta Quest 3**, with an
 delivers voice feedback, plus post-session reports and adaptive difficulty.
 The novelty is unifying these pieces (sim, immersive VR, real-time LLM
 tutoring); existing systems only do them in isolation. See
-[`capstone/design-rationale.md`](capstone/design-rationale.md).
+[`project/design-rationale.md`](project/design-rationale.md).
 
 ## This repo combines three others
 
@@ -89,7 +89,8 @@ dependency. Everything the capstone team actually owns is listed below.
 
 | Capstone-owned path | What it is |
 |---|---|
-| `capstone/` | This doc set (README, architecture, design-rationale, status, proposal) |
+| `project/` | Project docs (README, architecture, design-rationale, status, proposal) |
+| `capstone/` | Capstone background (README) |
 | `driving_feedback/` | Rules, speech, CSV log, report and the `run_session.py` launcher |
 | `pixi.toml`, `pixi.lock`, `docker-compose.yml` | Run and build commands |
 | `Unreal/CarlaUnreal/Content/DriveSim/` | Team Blueprints and input assets. Tracked by Git, but still missing |
@@ -122,7 +123,7 @@ synchronous mode), which publishes a telemetry stream (ZMQ/WebSocket) into the S
 which fans out to the Unreal VR frontend (Quest 3), the AI Instructor
 (rules plus LLM, voice output), and the Data Logger (reports). Full 8-step
 pipeline, diagram, and boundary rationale:
-[`capstone/architecture.md`](capstone/architecture.md).
+[`project/architecture.md`](project/architecture.md).
 
 ## Build and run
 
@@ -162,7 +163,7 @@ python PythonAPI/examples/spawn_vehicles.py -n 30
 - Pixi uses Python 3.10. The MVP note's Windows setup uses a Python 3.11 venv.
 - `Docs/capstone_vr_training_mvp.md` references `PythonAPI/examples/vr_drive_wasd.py`
   as the demo entry point. That script is not yet committed. Treat it as a
-  TODO, not a working command. See [`capstone/status.md`](capstone/status.md).
+  TODO, not a working command. See [`project/status.md`](project/status.md).
 - Refer to upstream `Docs/build_carla.md` for full build prerequisites.
 
 ## Current status
@@ -172,7 +173,7 @@ Traffic, rule-based feedback, logs and reports work together on stock CARLA
 and the DriveSim assets are missing. Hardware input, the LLM instructor, the
 telemetry stream and adaptive difficulty are not built yet. Honest
 done-vs-pending breakdown and the canonical (proposal PDF) deliverables:
-[`capstone/status.md`](capstone/status.md).
+[`project/status.md`](project/status.md).
 
 ## Conventions
 

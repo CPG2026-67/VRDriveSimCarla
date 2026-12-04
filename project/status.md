@@ -57,12 +57,12 @@ and the LLM part of phase 5 haven't started.
 | WASD cockpit-cam driving demo | Documented but not committed: `Docs/capstone_vr_training_mvp.md` describes `PythonAPI/examples/vr_drive_wasd.py`, which does not exist in this repo yet | n/a |
 | Physical hardware input service (wheel/pedals/shifter calibration) | Not started | n/a |
 | Telemetry stream (ZMQ/WebSocket) | Not started | n/a |
-| Combined session (one hero, NPC traffic, feedback, cleanup) | Tested on stock CARLA 0.9.15 with scripted driving. Not tested on our 0.10 build or in VR | `capstone/driving_feedback/run_session.py` |
-| Event detection / rule engine | Five rules: NPC-relative speeding, lane departure, harsh braking, sharp steering and collision. Lane, braking and steering events fired in the live test. No red-light rule, and speeding ignores the posted limit | `capstone/driving_feedback/event_detector.py` |
-| LLM instructor plus voice output | No LLM. Fixed text works. Speech runs on its own thread, tested only with a fake engine, and plays on the PC | `capstone/driving_feedback/feedback.py` |
+| Combined session (one hero, NPC traffic, feedback, cleanup) | Tested on stock CARLA 0.9.15 with scripted driving. Not tested on our 0.10 build or in VR | `driving_feedback/run_session.py` |
+| Event detection / rule engine | Five rules: NPC-relative speeding, lane departure, harsh braking, sharp steering and collision. Lane, braking and steering events fired in the live test. No red-light rule, and speeding ignores the posted limit | `driving_feedback/event_detector.py` |
+| LLM instructor plus voice output | No LLM. Fixed text works. Speech runs on its own thread, tested only with a fake engine, and plays on the PC | `driving_feedback/feedback.py` |
 | Quest 3 VR streaming (vs. desktop preview) | Not started | n/a |
 | Adaptive difficulty | Not started | n/a |
-| Data logging / post-session reports | CSV log, score and five event counts work. Each continuous event counts once. Not yet compared with the five promised metrics | `capstone/driving_feedback/report.py` |
+| Data logging / post-session reports | CSV log, score and five event counts work. Each continuous event counts once. Not yet compared with the five promised metrics | `driving_feedback/report.py` |
 
 Synchronous mode isn't turned on by the combined session, so don't claim
 deterministic sessions. The main integration test is still to build the pawn,
