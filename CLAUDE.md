@@ -47,14 +47,13 @@ bold labels on every line, don't chain arrow-separated fragments, don't pad
 sentences with "furthermore" or "it is worth noting." Say the thing plainly
 and move on.
 
-## What is a "capstone project"?
+## Capstone requirements
 
-A capstone project is a solution to a real-world problem that applies a "cap"
-over the Software Development Life Cycle (SDLC) and other skills learned
-during the 1st, 2nd, and 3rd years of Computer Engineering. It inculcates
-cross-disciplinary knowledge that can be comfortably criticised and developed
-further, whether as a startup, a patent, or a publication. That's the bar
-this repo is held to. See [`Capstone/README.md`](Capstone/README.md).
+What the department and panels expect from any capstone (evaluation stages,
+proposal and slide rules, report format, IEEE citations) is in the generic
+wiki at [`Capstone/`](Capstone/README.md). Read
+[`Capstone/AGENTS.md`](Capstone/AGENTS.md) before editing it; it stays free
+of anything about this project, which lives in [`project/`](project/README.md).
 
 ## What this is
 
