@@ -11,6 +11,7 @@ summarise the [IEEE guide](../sources/2026-08-ieee-reference-guide.txt); the lay
 | Proposal panel, Mar 2026 | References after the last slide, not counted in the slide limit | [presentation guidelines](../sources/2026-03-proposal-presentation-guidelines.txt) |
 | Proposal panel, Mar 2026 | Proposal section: References | proposal template (not in repo) |
 | Midsem, Aug 2026 | Appendix A: References, cited by number in the text | [midsem template](../sources/2026-08-midsem-report-template.txt), [report format guidelines](../sources/2026-08-report-format-guidelines.txt) |
+| End-sem, Dec 2026 | Appendix A: References. The template's own examples for journals, conferences and websites put the surname first and don't use IEEE layout; see below | [end-sem template](../sources/2026-12-end-sem-report-template.txt) |
 
 ## In the text
 
@@ -37,3 +38,12 @@ Patents, standards, theses and datasheets each have their own pattern in the
 guide. Put the DOI at the end of the entry when there is one. Check every
 reference against the actual paper; a citation you haven't verified is a
 liability in front of the panel.
+
+## End-sem reference examples
+
+The end-sem template's reference section shows its own patterns, for
+example: Anderson T., Peterson L., Shenker S., Turner J.. "Overcoming the
+Internet impasse through virtualization." IEEE Computer, vol. 38(4),
+pp. 34-41, Jan. 26, 2005. The IEEE guide above puts initials before the
+surname instead, and numbers every entry in square brackets. The sources don't say which one wins, so
+ask your mentor before the report is final.

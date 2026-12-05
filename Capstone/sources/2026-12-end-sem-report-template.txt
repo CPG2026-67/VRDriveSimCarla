@@ -1,0 +1,460 @@
+   (A typical Specimen of Cover Page & Title Page)
+
+          TITLE OF PROJECT
+
+           Capstone Project Report
+
+           End-Semester Evaluation
+
+                  Submitted by:
+
+(<University Roll Number>) NAME OF THE STUDENT
+
+(<University Roll Number>) NAME OF THE STUDENT
+
+(<University Roll Number>) NAME OF THE STUDENT
+
+(<University Roll Number>) NAME OF THE STUDENT
+
+          BE Third Year-BE CoE/CSE
+                   CPG No:
+             Under the Mentorship of
+            Name of Faculty Mentor I
+                    Designation
+       Name of Faculty Mentor II (if any)
+                    Designation
+
+ Computer Science and Engineering Department
+ Thapar Institute of Engineering and Technology
+                December (Year)
+                              ABSTRACT
+
+Abstract goes here. . .
+
+                          i
+                                                                       DECLARATION
+
+We hereby declare that the design principles and working prototype model of the project entitled
+<Title of Project> is an authentic record of our own work carried out in the Computer Science
+and Engineering Department, TIET, Patiala, under the guidance of <Mentor Name> during 5th
+semester (2020).
+
+Date:
+
+            Roll No.                          Name                           Signature
+           101305070              ABC                                           --
+           101305071              DEF                                           --
+           101305072              GHI                                           --
+
+Counter Signed By:
+
+Mentor:                                         Co-Mentor:
+
+Faculty Name                                    Faculty Name
+Designation:                                    Designation:
+Computer Science & Engineering Department       Computer Science & Engineering Department
+TIET, Patiala                                   TIET, Patiala
+
+                                               ii
+                                                            ACKNOWLEDGEMENT
+
+We would like to express our thanks to our mentor <Mentor Name>. He/She has been of great help
+in our venture, and an indispensable resource of technical knowledge. He/She is truly an amazing
+mentor to have.
+
+We are also thankful to <Name of the Department Head>, Head, Computer Science and Engineering
+Department, entire faculty and staff of Computer Science and Engineering Department, and also
+our friends who devoted their valuable time and helped us in all possible ways towards successful
+completion of this project. We thank all those who have contributed either directly or indirectly
+towards this project.
+
+Lastly, we would also like to thank our families for their unyielding love and encouragement. They
+always wanted the best for us and we admire their determination and sacrifice.
+
+Date:
+
+            Roll No.                           Name                            Signature
+           101305070               ABC                                            --
+           101305071               DEF                                            --
+           101305072               GHI                                            --
+
+                                               iii
+                                                                                                                   TABLE OF CONTENTS
+
+ABSTRACT . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . i
+DECLARATION . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ii
+ACKNOWLEDGEMENT . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . iii
+LIST OF FIGURES . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . iv
+LIST OF TABLES . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . v
+LIST OF ABBREVIATIONS . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . vi
+
+CHAPTER . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . Page No.
+
+ 1- INTRODUCTION
+     1.1 Project Overview (3-4 pages) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1
+        1.1.1 Technical terminology . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+        1.1.2 Problem statement
+        1.1.3 Goal
+        1.1.4 Solution
+     1.2 Need Analysis (one page mentioning significance of this work with references)
+     1.3 Research Gaps (identify and explain at least five research gaps with references)
+     1.4 Problem Definition and Scope
+     1.5 Assumptions and Constraints
+     1.6 Standards
+     1.7 Objectives (Approved by Mentor/Panel)
+     1.8 Methodology Used
+     1.9 Project Outcomes and Deliverables
+     1.10 Novelty of Work
+ 2 - REQUIREMENT ANALYSIS
+     2.1 Literature Survey
+        2.1.1 Related Work
+        2.1.2 Research Gaps of Existing Literature
+        2.1.3 Detailed Problem Analysis
+        2.1.4 Survey of Tools and Technologies Used
+        2.1.5 Summary (Briefly explain how your own work builds on and differs from the work that has been done before)
+     2.3 Software Requirements Specification
+        2.3.1 Introduction
+            2.3.1.1 Purpose
+            2.3.1.2 Intended Audience and Reading Suggestions
+            2.3.1.3 Project Scope
+
+                                                                                         iv
+   2.3.2 Overall Description
+          2.3.2.1 Product Perspective
+          2.3.2.2 Product Features
+      2.3.3 External Interface Requirements
+          2.3.3.1 User Interfaces
+          2.3.3.2 Hardware Interfaces
+          2.3.3.3 Software Interfaces
+      2.3.4 Other Non-functional Requirements
+          2.3.4.1 Performance Requirements
+          2.3.4.2 Safety Requirements
+          2.3.4.3 Security Requirements
+   2.4 Cost Analysis
+   2.5 Risk Analysis
+3 -METHODOLOGY ADOPTED
+   3.1 Investigative Techniques
+   3.2 Proposed Solution
+   3.3 Work Breakdown Structure
+   3.4 Tools and Technologies Used
+4 -DESIGN SPECIFICATIONS
+   4.1 System Architecture (Eg. Block Diagram / Component Diagram)
+   4.2 Design Level Diagrams
+   4.3 User Interface Diagrams
+5 -IMPLEMENTATION AND EXPERIMENTAL RESULTS
+   5.1 Experimental Setup (or simulation)
+   5.2 Experimental Analysis
+      5.2.1 Data (Data Sources/Data Cleaning/Data Pruning/ Feature
+      Extraction Workflow)
+      5.2.2 Performance Parameters (Accuracy Type Measures/
+      QOS Parameters depending upon the type of project)
+   5.3 Working of the project
+      5.3.1 Procedural Workflow (at least one-page explanation with diagram)
+      5.3.2 Algorithmic Approaches Used (Mention algorithms, pseudocodes
+          with explanation)
+      5.3.3 Project Deployment (Can be explained using Component and Deployment Diagrams)
+      5.3.4 System Screenshots
+   5.4 Testing Process
+      5.4.1 Test Plan
+      5.4.2 Features to be tested
+      5.4.3 Test Strategy
+      5.4.4 Test Techniques
+      5.4.5 Test Cases
+      5.4.6 Test Results
+
+                                                v
+   5.5 Results and Discussions (Visualization of results using graph plots
+      and Comparison with related state of the art work)
+   5.6 Inferences Drawn
+   5.7 Validation of Objectives
+6 -CONCLUSIONS AND FUTURE DIRECTIONS
+   6.1 Conclusions
+   6.2 Environmental, Economic and Societal Benefits
+   6.3 Reflections
+   6.4 Future Work
+7 -PROJECT METRICS
+   7.1 Challenges Faced
+   7.2 Relevant Subjects
+   7.3 Interdisciplinary Knowledge Sharing
+   7.4 Peer Assessment Matrix
+   7.5 Role Playing and Work Schedule
+   7.6 Student Outcomes Description and Performance Indicators (A-K Mapping)
+   7.7 Brief Analytical Assessment
+
+APPENDIX A: REFERENCES
+APPENDIX B: PLAGIARISM REPORT
+
+*Note: Diagrams and Algorithms should have a detailed explanation. Do refer figure/table numbers in the
+running text also.
+
+                                                  vi
+                                                    LIST OF TABLES
+
+Table No.                                 Caption           Page No.
+Table 1     Table 1 caption goes here..                           1
+Table 2     Table 2 caption goes here..                           –
+
+                                           vii
+                                                   LIST OF FIGURES
+
+Figure No.                              Caption             Page No.
+Figure 1     Figure 1 caption goes here..                         1
+Figure 2     Figure 2 caption goes here..                         –
+
+                                            viii
+                              LIST OF ABBREVIATIONS
+
+ABBR1   Abbreviation 1
+ABBR2   Abbreviation 2
+
+                         ix
+                                                                  INTRODUCTION
+
+                                  1.1 Project Overview
+Project Overview goes here. . .
+
+                                    1.2 Need Analysis
+Need Analysis goes here. . .
+
+                                   TABLE 1: Caption of Table 1
+         Sample Table 1                 Sample Table 1              Sample Table 1
+         Sample Table 1                  Sample Table 1             Sample Table 1
+
+                                   sample_figure.png
+
+                                  FIGURE 1: Caption of Figure 1
+
+                                               1
+2.1.3 Sample Table for Literature Survey
+S. No. Roll        Name      Paper Title         Tools/        Findings     Citation
+       Number                                    Technology
+1      Team        Name      Paper Title 1                                  First Author Sirname
+       member 1                                                             [Reference No.      from
+                                                                            REFERENCES Section]
+                                                                            [In case of 1 author]
+2                            Paper Title 2                                  First Author Sirname and
+                                                                            Second Author Sirname
+                                                                            [Reference No.      from
+                                                                            REFERENCES Section]
+                                                                            [In case of 2 authors]
+3                            Paper Title 3                                  First Author Sirname et.
+                                                                            al. [Reference No. from
+                                                                            REFERENCES Section]
+                                                                            [In case of 3 or more
+                                                                            authors]
+4                            Paper Title 4
+5                            Paper Title 5
+6                            Paper Title 6
+7       Team                 Paper Title 1
+        member 2
+...                          ...
+
+Example:
+S. No. Roll        Name      Paper Title          Tools/       Findings     Citation
+       Number                                     Technology
+1      12345       ABC       Pattern recognition Tools Used in Your         Nasrabadi [1]
+                             and machine learning Paper        Findings
+
+3.1 Investigative Techniques
+(Sample Investigative Techniques)
+Please choose your Investigative Techniques under which your project lies. Then justify how your
+project fulfils that technique by explaining it in detail with the help of the methodology that you
+have followed for your project.
+[PLEASE DO NOT COPY PASTE THE UNDERLYING TABLE. NO TABLE MUST BE
+GIVEN UNDER THIS SECTION. ONLY PARAGRAPHS ABOUT THE INVESTIGATIVE
+TECHNIQUE THAT YOU HAVE IDENTIFIED FOR YOUR
+
+                                                 2
+PROJECT ALONG WITH THE JUSTIFICATION AS FIRST PARAGRAPH FOLLOWED
+BY METHODOLOGY IN SUBSEQUENT PARAGRAPHS IS ALLOWED]
+S. No. Investigative      Investigative Techniques Description                  Investigative Projects Examples
+       Projects
+       Techniques
+   1     Descriptive      An investigation in which scientific questions are Projects based on designing
+                          investigated and observations of phenomenon are    completely new system models,
+                          recorded and catalogued.                           concepts, algorithms etc.
+   2      Comparative     Investigations where observations are made that    Comparison Based Projects
+                          compare two objects or phenomenon.                 (Algorithm based, System based
+                                                                             etc.)
+   3     Experimental     An organized investigation that includes a control Machine      Learning,    Deep
+                          group and is designed to test the hypothesis, Learning or Artificial Intelligence
+                          includes independent and dependent variables       based Projects etc.
+
+Please note the investigative technique for your project will be one of these techniques. Select one
+and explain accordingly.
+
+SAMPLE EXAMPLE:
+
+Investigative Technique Involved: COMPARATIVE.
+Justification as Paragraph 1
+Methodology as Further Subsequent Paragraphs.
+
+1.5 ASSUMPTIONS AND CONSTRAINTS
+(SAMPLE ASSUMPTIONS)
+S. No.                                            Sample Assumptions
+   1   Let us assume that this is a distributed airline management system and it is used in the following
+       application:
+           ⊡ A request for booking/cancellation of a flight from any source to any destination, giving connected
+       flights in case no direct flight between the specified Source-Destination pair exists.
+           ⊡ Calculation of high fliers (most frequent fliers) and calculating appropriate reward points for these
+       fliers.
+       Assuming both the transactions are single transactions, we have designed a distributed database that is
+       geographically dispersed at four cities Delhi, Mumbai, Chennai, and Kolkata.
+   2   It is assumed that alumni data will be made available for the project in some phase of its completion.
+       Until the test data will be used for providing the demo for the presentations. It is assumed that the user
+       is familiar with an internet browser and also familiar with handling the keyboard and mouse. Since the
+       application is a web based application there is a need for the internet browser. It will be assumed that
+       the users will possess decent internet connectivity.
+   3   A number of factors that may affect the requirements specified in the SRS include:
+       The workability of the System modules such as those dealing with process migration with the
+       scheduling policies provided by the Libra Scheduler is assumed.
+       A basic module of job accounting and payment considerations will be provided, as they are not the
+       focus of the scheduler.
+       Users are assumed to have a fair estimate of job execution times, so that the decision to accept or reject
+       a job is facilitated.
+   4   One assumption about the product is that it will always be used on mobile phones that have enough
+       performance. If the phone does not have enough hardware resources available for the application, for
+
+                                                           3
+  example the users might have allocated them with other applications; there may be scenarios where the
+  application does not work as intended or even at all.
+  Another assumption is that the GPS components in all phones work in the same way. If the phones have
+  different interfaces to the GPS, the application need to be specifically adjusted to each interface and that
+  would mean the integration with the GPS would have different requirements than what is stated in this
+  specification.
+  And so on. . . ..
+
+      And so on. . . ..
+
+(SAMPLE CONSTRAINTS)
+S. No.                                             Sample Constraints
+   1   The mobile application is constrained by the system interface to the GPS navigation system within the
+       mobile phone. Since there are multiple system and multiple GPS manufacturers, the interface will most
+       likely not be the same for every one of them. Also, there may be a difference between what navigation
+       features each of them provide.
+   2   The Internet connection is also a constraint for the application. Since the application fetches data from
+       the database over the Internet, it is crucial that there is an Internet connection for the application to
+       function.
+   3   Both the web portal and the mobile application will be constrained by the capacity of the database.
+       Since the database is shared between both application it may be forced to queue incoming requests and
+       therefore increase the time it takes to fetch data.
+
+      And so on. . . ..
+
+PEER ASSESSMENT MATRIX
+
+Here you need to present a Matrix on 1 (min) to 5 (max) rating of contribution of each member.
+
+Sample Example:
+
+                                                        Evaluation of
+                                                     S1 1 3 5 1
+                                          Evaluation S2 4 1 4 2
+                                             By      S3 5 4 1 4
+                                                     S4 1 3 2 2
+Here:
+S1- Name of first student member of project group (RED numbered ratings to be filled)
+
+                                                            4
+7.6 STUDENT OUTCOMES (SO) DESCRIPTION AND PERFORMANCE INDICATORS (PI)
+(SO MAPPING)
+(Here, SO1-SO7 Mapping for the course ‘UCS794- Capstone Project’ is given. Students need to
+identify the SOs achieved while developing the capstone project. Fill the outcome field accordingly.
+Select only those SOs whichever are applicable for your project.)
+
+             Table No. SO1-SO7 Mapping for the course ‘UCS794- Capstone Project’
+  SO    SO Description                                                   Outcome
+  1.1   Ability to identify and formulate problems related Identified problem of degraded and
+        to computational domain                            poor quality images. The challenge is
+                                                           how to remove degradations without
+                                                           hurting the signal.
+  1.2   Apply engineering, science, and mathematics Used mathematical concepts like
+        body of knowledge to obtain analytical, guided filter and wavelet transform
+        numerical, and statistical solutions to solve for defogging process in image
+        engineering problems.                              processing. These concepts were
+                                                           also used to interpret and analyze the
+                                                           results.
+  2.1   Design computing system(s) to address needs in
+        different problem domains and build prototypes,
+        simulations, proof of concepts, wherever
+        necessary, that meet design and implementation
+        specifications.
+  2.2   Ability to analyze the economic trade-offs in
+        computing systems.
+  3.1   Prepare and present variety of documents such
+        as project or laboratory reports according to
+        computing standards and protocols.
+  3.3   Able to communicate effectively with peers in
+        well organized and logical manner using adequate
+        technical knowledge to solve computational
+        domain problems and issues.
+  4.1   Aware of ethical and professional responsibilities
+        while designing and implementing computing
+        solutions and innovations.
+  4.3   Evaluate computational engineering solutions
+        considering environmental,         societal,   and
+        economic contexts.
+  5.1   Participate in the development and selection of
+        ideas to meet established objective and goals.
+  5.2   Able to plan, share and execute task
+        responsibilities to function effectively by
+        creating collaborative and inclusive environment
+        in a team.
+  6.1   Ability to perform experimentations and further
+        analyze the obtained results.
+  6.2   Ability to analyze and interpret data, make
+
+                                                 5
+         necessary judgement(s) and draw conclusion(s).
+  7.1    Able to explore and utilize resources to enhance
+         self-learning.
+
+REFERENCES
+
+For Journal Paper, Refer this Format:
+ S. No. Sirname of First Author of Paper, A. (First Name), Sirname of Second Author of Paper, B.
+         (First Name). “Title of paper.” Name of the Journal, volume_number (Issue_No.), Page
+         Number, date_of_Published (Or Year of Published). Eg:
+            Anderson T., Peterson L., Shenker S., Turner J.. “Overcoming the Internet impasse
+         through virtualization.” IEEE Computer, vol. 38(4), pp. 34-41, Jan. 26, 2005.
+
+For Conference Paper, Refer this Format:
+ S. No. Sirname of First Author of Paper, A. (First Name), Sirname of Second Author of Paper,
+        B. (First Name). “Title of paper.” In Title of Published Proceedings. date_of_Published
+        (Or Year of Published), Page Number.
+        Eg:
+        Smith J., Jones R., Trello K. “Adaptive filtering in data communications with self
+        improved error reference.” In Proceedings of IEEE International Conference on Wireless
+        Communications ’04, 2004, pp. 65-68.
+
+For Online Websites, refer this Format:
+ S. No. [citing online websites]
+ [1]     Duncan M. (Author(s)) “Engineering Concepts on Ice.” (Website Name) Internet:
+         www.iceengg.edu/staff.html (Website URL), Oct. 25, 2000 (Date website updated or
+         published) [Nov. 29, 2003 (date you last accessed the website)].
+
+                                                  6
+          SUSTAINABLE DEVELOPMENT GOALS (SDG) MAPPING REPORT
+
+CPG No: 10
+Project Title: GLUCare – Advanced Non-Invasive Glucose Monitoring System
+SDGs Mapped:
+SDG 3 – Good Health and Well-Being
+The project contributes toward this Sustainable Development Goal by addressing the need for
+painless and convenient glucose monitoring for diabetic patients. Through non-invasive sensing
+technologies, the system improves healthcare accessibility and patient comfort, thereby creating a
+positive societal impact.
+SDG 4 – Quality Education
+The project supports this SDG by enabling interdisciplinary learning in healthcare technology,
+embedded systems, and AI-driven medical solutions. The proposed solution promotes
+research-oriented education and technical innovation among students.
+SDG 9 – Industry, Innovation and Infrastructure
+The project further contributes to this SDG through the implementation of advanced spectroscopy
+and intelligent healthcare monitoring systems. The developed system promotes innovation and
+technology-based advancement in modern healthcare infrastructure.
+Technologies Used
+
+NIR Spectroscopy, Sensors, Machine Learning (ML), Embedded Systems, Healthcare Monitoring
+Technologies.
+
+                                                7

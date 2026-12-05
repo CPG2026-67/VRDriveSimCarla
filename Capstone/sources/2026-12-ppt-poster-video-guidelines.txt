@@ -1,0 +1,117 @@
+Instructions regarding PPT, Poster and Video
+
+1.0          Instructions for Making PPTs
+Duration for presentation must be 10-12 mins. (Maximum) and slide count must be less
+than twenty (exact number would be communicated as per the presentation).
+Here is the brief description related to the content desired in the slides:
+1stSlide:           Title of project, Name of Mentor, Roll No. and Name of students
+2ndSlide:           Table of content
+3rdSlide:           Background of project
+4thSlide:           Scope and Utility of the project
+5thSlide:           Objectives
+6th – 7th Slide:     Literature Survey
+8th Slide           Architecture of the project (Block diagram)
+9th-Slide:
+                    Techniques and Tools used
+10thSlide:          Most relevant snapshots of project
+11-14thSlide:       Content shown here will remain flexible i.e. this will be as per
+student’s choice.
+                    Student can present Methodology, Important Algorithms,
+                    Techniques, Flowchart, and Design, Interface, Deployment
+                    Diagrams
+                    Working, Results, Performance Analysis and any other relevant
+                    content related to the project/working.
+15thSlide: Key Highlights/ Deliverables of the project
+16thSlide: Professional and technical learning
+17thSlide: Individual roles and learning outcomes
+NOTE: Above mentioned sequence can be customized as desired by the student.
+This given sequence covers almost all the aspects that one can present.
+
+Excellent Presentation means:
+   ● Self explanatory slides from audience point of view.
+   ● Details are given by using space of the slide properly.
+   ● The information provided is accurate based on the facts and calculations.
+   ● Almost no error in content or in writing.
+   ● A well planned and well establishment of the concept behind the project
+       which can be clearly depicted from the presentation.
+Poster Presentation (SoftCopy)
+
+Designing a poster is a big challenge: it must be visually appealing (suggestion: lots of
+graphics and little text!), concise, informative and should pique the viewer's interest. Here
+are some suggestions for topics you might cover (feel free to add or modify):
+    ● What you did and what you learned in the capstone project (objectives and their
+       clear outcomes). What kinds of opportunities (other than assigned duties) did you
+       have to enhance your knowledge (tools and technology used)?
+    ● The entire poster must be on A3 sheet only.
+    ● The poster must be oriented in the "landscape" position (long dimension
+       is horizontal).
+    ● A banner displaying your poster title, name, and department (or class, if
+       appropriate) should be positioned at top-center of the board (see Figure below).
+● Make it obvious to the viewer how to progressively view the poster. The poster
+  generally should read from left to right, and top to bottom. Numbering the
+  individuals panels, or connecting them with arrows is a standard "guidance
+  system".
+
+● Leave some open space in the design. An open layout is less tiring to the eye
+  and mind.
+
+                 Figure: Positioning of various constructs on the banner.
+
+● Text should be readable from six feet away. Use a minimum font size of
+  18 points.
+● Present numerical data in the form of graphs, rather than tables (graphs make
+  trends in the data much more evident). If data must be presented in table-form,
+  KEEP IT SIMPLE.
+● Visuals should be simple and bold. Leave out or remove any unnecessary details.
+● Make sure that any visual can "stand alone" (i. e., graph axes are properly
+  labeled, maps have north arrows and distance scales, symbols are explained, etc.).
+● Use color to enhance comprehension, not to decorate the poster. Neatly
+  coloring black-line illustrations with color pencils is entirely acceptable.
+● Make sure that the text and the visuals are integrated. Figures should be numbered
+  consecutively according to the order in which these are first mentioned in the text.
+● Keep the text brief. Blocks of text should not exceed three paragraphs
+  (viewers won't bother to read more than that). Use text to:
+  (a) Introduce the study (What hypothesis was tested or What problem
+  was investigated? Why was the study worth doing?)
+  (b) Explain visuals and direct viewers attention to significant data trends
+  and relationships portrayed in the visuals.
+  (c) State and explain the interpretations that follow from the data. In many
+  cases, conclusions can be summarized in a bullet-point list.
+● Depending upon the stage or nature of your project, the text could also include
+  sections on future research plans or questions for discussion with viewers.
+● Cite and refer any sources of information other than your own, just as you
+  would do with a research paper.
+● SIMPLICITY IS THE KEY. Keep to the point, and don't try to cover too many
+  things. Present only enough data to support your conclusions. On the other hand,
+  make sure that you present sufficient data to support your conclusions.
+      ● When you begin to make your poster, first create a list of the visuals that you
+        would use if you were describing your project with only the visuals. Write the text
+        after you have created the list of visuals.
+      ● Before the poster session, rehearse a brief summary of your project. Many
+        viewers will be in a hurry and will want a quick "guided tour" of your poster.
+        Don't be afraid to point out uncertainties in your work; this is where you may get
+        useful feedback.
+
+Excellent Poster means:
+   ● Details on the poster capture the important information about the topic
+       and increase the audience understanding.
+   ● All graphics are related to the topic and make it easier to understand.
+   ● Information is very organized with clear titles and subheadings. All sources
+       (information and graphics) are accurately documented.
+   ● All information on the poster is in focus and can be easily viewed and
+       identified from 6 ft. away.
+
+2.0      Video Presentation
+
+Student has to make his/her own video in which he/she has to present/tell about
+the capstone project.
+
+Video Guidelines:
+   ● Name of the student, name of the project, name of the university and the title
+      of the project must be there in the start and must stay for 10 seconds.
+   ● Describe components/physical or soft modules of the project.
+   ● Any Read ME file/all connections in detail in case of hardware based projects.
+   ● Inputs required(if any).
+   ● Mention all steps how to start, stop and any troubleshooting.
+   ● Execution steps.
+   ● Final Results

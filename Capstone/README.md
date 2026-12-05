@@ -40,24 +40,29 @@ It is compulsory to have a faculty as a mentor (and some co-mentors are allowed 
 Read a column to see what's due for one evaluation. Read a row to see where a
 topic keeps coming back.
 
-| Topic | [Proposal panel, 22 Mar 2026](evaluations/2026-03-22-proposal-panel.md) | [Midsem, Aug 2026](evaluations/2026-08-midsem.md) |
-|---|---|---|
-| [`overview-and-need`](topics/overview-and-need.md) | yes | yes |
-| [`literature-survey`](topics/literature-survey.md) | yes | yes |
-| [`problem-and-objectives`](topics/problem-and-objectives.md) | yes | yes |
-| [`assumptions-and-constraints`](topics/assumptions-and-constraints.md) | yes | yes |
-| [`methodology`](topics/methodology.md) | yes | yes |
-| [`requirements-and-tools`](topics/requirements-and-tools.md) | yes | yes |
-| [`cost-and-risk`](topics/cost-and-risk.md) |  | yes |
-| [`work-plan`](topics/work-plan.md) | yes | yes |
-| [`outcomes`](topics/outcomes.md) | yes | yes |
-| [`design`](topics/design.md) |  | yes |
-| [`team-and-roles`](topics/team-and-roles.md) | yes | yes |
-| [`references`](topics/references.md) | yes | yes |
-| [`report-formatting`](topics/report-formatting.md) |  | yes |
+| Topic | [Proposal panel, 22 Mar 2026](evaluations/2026-03-22-proposal-panel.md) | [Midsem, Aug 2026](evaluations/2026-08-midsem.md) | [End-sem, 5 Dec 2026](evaluations/2026-12-05-end-sem.md) |
+|---|---|---|---|
+| [`overview-and-need`](topics/overview-and-need.md) | yes | yes | yes |
+| [`literature-survey`](topics/literature-survey.md) | yes | yes | yes |
+| [`problem-and-objectives`](topics/problem-and-objectives.md) | yes | yes | yes |
+| [`assumptions-and-constraints`](topics/assumptions-and-constraints.md) | yes | yes | yes |
+| [`methodology`](topics/methodology.md) | yes | yes | yes |
+| [`requirements-and-tools`](topics/requirements-and-tools.md) | yes | yes | yes |
+| [`cost-and-risk`](topics/cost-and-risk.md) |  | yes | yes |
+| [`work-plan`](topics/work-plan.md) | yes | yes | yes |
+| [`outcomes`](topics/outcomes.md) | yes | yes | yes |
+| [`design`](topics/design.md) |  | yes | yes |
+| [`implementation-and-results`](topics/implementation-and-results.md) |  |  | yes |
+| [`testing`](topics/testing.md) |  |  | yes |
+| [`team-and-roles`](topics/team-and-roles.md) | yes | yes | yes |
+| [`project-metrics`](topics/project-metrics.md) | yes |  | yes |
+| [`references`](topics/references.md) | yes | yes | yes |
+| [`report-formatting`](topics/report-formatting.md) |  | yes | yes |
+| [`poster`](topics/poster.md) |  |  | yes |
+| [`demo-video`](topics/demo-video.md) |  |  | yes |
 
 Team and mentor registration came before the proposal panel (22 February
-2026, team record). The end-semester evaluation is not in any source yet.
+2026, team record).
 
 ## Sources
 
@@ -71,3 +76,7 @@ from. If a page and a source disagree, the source wins.
 | `2026-08-report-format-guidelines.pdf` | Page, font and reference formatting for reports |
 | `2026-08-midsem-report-template.doc` | Official midsem report template with the chapter skeleton |
 | `2026-08-ieee-reference-guide.pdf` | IEEE citation style sheet |
+| `2026-12-end-sem-report-template.pdf` | End-sem report template: chapter skeleton, sample tables, SO and SDG mapping |
+| `2026-12-end-sem-report-latex/` | The same template in LaTeX, with the TIET logo it needs |
+| `2026-12-ppt-poster-video-guidelines.pdf` | End-sem slides, A3 poster and individual video rules |
+| `2026-12-demo-video-guidelines.md` | Team demo video: 7 to 10 minutes, eight timed sections |

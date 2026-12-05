@@ -37,7 +37,8 @@ a page and a source disagree, fix the page.
 ## Adding a source
 
 1. Copy the document into `sources/` as `YYYY-MM-short-name.ext`, dated by when the team received it.
-2. Make the text copy next to it: `pdftotext -layout x.pdf x.txt` for PDFs, `soffice --headless --convert-to 'txt:Text (encoded):UTF8' --outdir sources x.doc` for Word files.
+   A source made of several files (a LaTeX template and its images) goes in a folder named `YYYY-MM-short-name/`, with the files keeping the names they reference each other by.
+2. Make the text copy next to it: `pdftotext -layout x.pdf x.txt` for PDFs, `soffice --headless --convert-to 'txt:Text (encoded):UTF8' --outdir sources x.doc` for Word files. Plain-text sources (`.md`, `.tex`) are their own text copy. Replace any em dash in a text copy with `-`; the original stays as received.
 3. Read the text copy for personal data. Department templates with placeholder names are fine. Documents naming real students (another team's proposal, a filled-in form) stay out of the repo.
 4. Add a row to the sources table in `README.md`.
 5. Fold what it asks for into the topics and evaluation pages, as below.
@@ -59,6 +60,6 @@ mention of AI tools in files and commit messages.
 ## Done when
 
 - `grep -rniE 'carla|quest|driving|CPG ?(no\.? )?[0-9]' Capstone --include='*.md'` returns nothing project-specific.
-- `grep -rnP '\x{2014}' Capstone` (the em dash) returns nothing.
+- `grep -rnIP '\x{2014}' Capstone` (the em dash, text files only) returns nothing.
 - Every relative link in the pages points at a file that exists.
 - Every topic that an evaluation page links to has a row for that evaluation, and the README matrix agrees.

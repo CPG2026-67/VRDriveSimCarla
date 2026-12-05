@@ -41,7 +41,7 @@ because its sample pages name a real team:
 7. Methodology. [methodology](../topics/methodology.md)
 8. Work Plan. [work-plan](../topics/work-plan.md)
 9. Project Outcomes and Individual Roles. [outcomes](../topics/outcomes.md), [team-and-roles](../topics/team-and-roles.md)
-10. Course Subjects: the courses the project draws on. Only asked for here.
+10. Course Subjects: the courses the project draws on. [project-metrics](../topics/project-metrics.md)
 11. References. [references](../topics/references.md)
 
 ## Team notes
