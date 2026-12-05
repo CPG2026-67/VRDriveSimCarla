@@ -42,7 +42,7 @@ CARLA
 | File                 | Responsibility                                             |
 |----------------------|--------------------------------------------------------------|
 | `carla_connection.py`| Connect to CARLA, find the player vehicle, attach sensors    |
-| `telemetry.py`       | Read speed, steering, throttle, brake, position, lane offset |
+| `telemetry.py`       | Read controls, speed, accelerations, lane offset and margin  |
 | `npc_comparison.py`  | Find nearby NPCs, compute their average speed/lane offset    |
 | `event_detector.py`  | Threshold-based rules → list of event names                  |
 | `feedback.py`        | Popup text, subtitle window, offline neural voice (Piper)    |
@@ -106,16 +106,32 @@ Thresholds live in `event_detector.py` (`DEFAULT_THRESHOLDS`):
 ```python
 DEFAULT_THRESHOLDS = {
     "overspeed_margin_kmh": 10,
-    "lane_departure_m": 0.5,
-    "harsh_brake": 0.8,
-    "aggressive_steer": 0.7,
+    "min_traffic_kmh": 15,
+    "harsh_brake_mps2": 3.9,
+    "sharp_turn_mps2": 3.9,
 }
 ```
 
-Scoring penalties live in `report.py` (`SCORE_PENALTIES`).
+| Fault | Fires when | Penalty |
+|---|---|---|
+| Overspeeding | More than 10 km/h above nearby traffic that is itself doing 15 km/h or more | 5 |
+| Lane departure | A side of the car reaches the lane line, outside junctions | 3 |
+| Harsh braking | Deceleration above 3.9 m/s² (0.4 g) | 2 |
+| Aggressive steering | Sideways acceleration above 3.9 m/s² (0.4 g) | 2 |
+| Collision | Contact while the car is, or was just, moving | 25 |
 
-Each event counts once when it starts, however long it lasts. A value that
-moves back and forth across a threshold still counts as separate events.
+Braking and steering are judged from the car's motion, not pedal or wheel
+position, so a keyboard and a pedal set are treated alike. Thresholds and
+penalties are chosen defaults, not validated against a study or a licensing
+standard. Tune them from the `decel` and `lateral_accel` columns of
+`session_log.csv`.
+
+Penalties live in `report.py` (`SCORE_PENALTIES`), starting from 100. A fault
+counts once per unbroken run, and only if it lasts 0.5 s, the same hold the
+voice uses. Contact within 3 s of earlier contact is the same crash.
+
+Known gaps: a deliberate lane change counts as a departure, the posted speed
+limit is ignored, and there is no red-light rule.
 
 `run_session.py` has only been tested on Linux. Stopping traffic needs a
 different signal on Windows.

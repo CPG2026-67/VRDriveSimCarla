@@ -58,11 +58,11 @@ and the LLM part of phase 5 haven't started.
 | Physical hardware input service (wheel/pedals/shifter calibration) | Not started | n/a |
 | Telemetry stream (ZMQ/WebSocket) | Not started | n/a |
 | Combined session (one hero, NPC traffic, feedback, cleanup) | Tested on stock CARLA 0.9.15 with scripted driving. Not tested on our 0.10 build or in VR | `driving_feedback/run_session.py` |
-| Event detection / rule engine | Five rules: NPC-relative speeding, lane departure, harsh braking, sharp steering and collision. Lane, braking and steering events fired in the live test. No red-light rule, and speeding ignores the posted limit | `driving_feedback/event_detector.py` |
+| Event detection / rule engine | Five rules: NPC-relative speeding (off when traffic is under 15 km/h), lane departure (side of the car over the line, off in junctions), harsh braking and sharp turning (0.4 g of real acceleration) and collision. Thresholds are chosen defaults. Tested offline only; the current thresholds have not had a live drive. No red-light rule, and speeding ignores the posted limit | `driving_feedback/event_detector.py` |
 | LLM instructor plus voice output | No LLM. Fixed lines with two or three phrasings each, spoken by an offline neural voice (Piper), paced to one line at a time with a 3 s gap, and shown as subtitles on the PC: over the driving view on stock CARLA, in a separate window on the VR path. Plays on the PC, not in the headset. Pacing is tested offline with a fake engine and clock; the real voice was tested on Linux, not on Windows | `driving_feedback/feedback.py` |
 | Quest 3 VR streaming (vs. desktop preview) | Not started | n/a |
 | Adaptive difficulty | Not started | n/a |
-| Data logging / post-session reports | CSV log, score and five event counts work. Each continuous event counts once. Not yet compared with the five promised metrics | `driving_feedback/report.py` |
+| Data logging / post-session reports | CSV log, score and five event counts work. A fault counts once if held 0.5 s, and one crash counts once. Penalty weights are chosen defaults, not validated. Not yet compared with the five promised metrics | `driving_feedback/report.py` |
 
 Synchronous mode isn't turned on by the combined session, so don't claim
 deterministic sessions. The main integration test is still to build the pawn,
