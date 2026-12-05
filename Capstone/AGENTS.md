@@ -23,7 +23,7 @@ disagree, fix the page.
 
 ## Adding a source
 
-1. Copy the document into `sources/` with a short kebab-case name.
+1. Copy the document into `sources/` as `YYYY-MM-short-name.ext`, dated by when the team received it.
 2. Make the text copy next to it: `pdftotext -layout x.pdf x.txt` for PDFs, `soffice --headless --convert-to 'txt:Text (encoded):UTF8' --outdir sources x.doc` for Word files.
 3. Read the text copy for personal data. Department templates with placeholder names are fine. Documents naming real students (another team's proposal, a filled-in form) stay out of the repo.
 4. Add a row to the sources table in `README.md`.

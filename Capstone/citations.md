@@ -1,7 +1,7 @@
 # Citations
 
 Reports and proposals use IEEE style. Summary of
-[`ieee-reference-guide.txt`](sources/ieee-reference-guide.txt); the report's
+[`ieee-reference-guide.txt`](sources/2026-08-ieee-reference-guide.txt); the report's
 layout rules for the reference list are in [`report.md`](report.md).
 
 ## In the text

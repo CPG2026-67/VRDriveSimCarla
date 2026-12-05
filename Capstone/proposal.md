@@ -19,7 +19,7 @@ Section order, taken from the department's proposal template (not kept in
 
 ## The presentation
 
-From [`presentation-guidelines.txt`](sources/presentation-guidelines.txt):
+From [`presentation-guidelines.txt`](sources/2026-03-proposal-presentation-guidelines.txt):
 
 - 10 to 12 slides at most, not counting references.
 - 8 minutes at most.

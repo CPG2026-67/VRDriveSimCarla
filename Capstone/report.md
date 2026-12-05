@@ -2,7 +2,7 @@
 
 ## Formatting
 
-From [`report-format-guidelines.txt`](sources/report-format-guidelines.txt):
+From [`report-format-guidelines.txt`](sources/2026-08-report-format-guidelines.txt):
 
 | Item | Rule |
 |---|---|
@@ -18,7 +18,7 @@ From [`report-format-guidelines.txt`](sources/report-format-guidelines.txt):
 
 ## Structure
 
-From [`midsem-report-template.txt`](sources/midsem-report-template.txt).
+From [`midsem-report-template.txt`](sources/2026-08-midsem-report-template.txt).
 Front matter: cover page, Abstract, Declaration, Acknowledgement, Table of
 Contents, List of Figures, List of Tables, List of Abbreviations.
 

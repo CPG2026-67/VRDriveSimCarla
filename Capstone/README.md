@@ -45,7 +45,7 @@ from. If a page and a source disagree, the source wins.
 
 | File | What it is |
 |---|---|
-| `presentation-guidelines.pdf` | Proposal presentation rules, from the capstone coordinator |
-| `report-format-guidelines.pdf` | Page, font and reference formatting for reports |
-| `midsem-report-template.doc` | Official midsem report template with the chapter skeleton |
-| `ieee-reference-guide.pdf` | IEEE citation style sheet |
+| `2026-03-proposal-presentation-guidelines.pdf` | Proposal presentation rules, from the capstone coordinator |
+| `2026-08-report-format-guidelines.pdf` | Page, font and reference formatting for reports |
+| `2026-08-midsem-report-template.doc` | Official midsem report template with the chapter skeleton |
+| `2026-08-ieee-reference-guide.pdf` | IEEE citation style sheet |
