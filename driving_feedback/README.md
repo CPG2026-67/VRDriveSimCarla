@@ -38,7 +38,7 @@ CARLA
 | `telemetry.py`       | Read speed, steering, throttle, brake, position, lane offset |
 | `npc_comparison.py`  | Find nearby NPCs, compute their average speed/lane offset    |
 | `event_detector.py`  | Threshold-based rules → list of event names                  |
-| `feedback.py`        | Popup text + offline text-to-speech (pyttsx3)                |
+| `feedback.py`        | Popup text, subtitle window, offline neural voice (Piper)    |
 | `report.py`          | Builds the end-of-session score + report from the CSV log    |
 | `main.py`            | Wires the whole pipeline together, runs the tick loop        |
 | `run_session.py`     | Hero, NPC traffic, feedback and cleanup in one command       |
@@ -57,14 +57,13 @@ CARLA
    version. If `pip install carla` doesn't work for your version, use
    the `.whl` file shipped inside your CARLA installation's `PythonAPI`
    folder instead (`pip install <path-to-carla-whl>`).
-3. On Linux, install the speech engine. pyttsx3 can't speak without it, and
-   conda-forge doesn't package it, so pixi can't either:
+3. Download the voice model (about 60 MB, kept out of Git in `voices/`):
    ```bash
-   sudo pacman -S espeak-ng      # Arch, CachyOS
-   sudo apt install espeak-ng    # Ubuntu
+   pixi run voice
    ```
-   Windows uses its built-in SAPI5 voices. If the voice can't start, the
-   session prints `VOICE OFF` with the reason and carries on with text.
+   Without pixi: `python -m piper.download_voices --data-dir voices en_GB-alba-medium`
+   from this folder. If the voice can't start, the session prints `VOICE OFF`
+   with the reason and carries on with text.
 
 ## Recommended build order
 
@@ -83,7 +82,7 @@ PLAYER SPEED: 62.0 km/h | NPC AVG SPEED: 49.2 km/h | LANE OFFSET: 0.62 m
 python main.py --duration 300
 ```
 This runs for 5 minutes, prints popups and speaks feedback (via
-`pyttsx3`) on rule violations, logs every tick to `session_log.csv`, and
+Piper) on rule violations, logs every tick to `session_log.csv`, and
 writes `driving_report.txt` with the final score at the end.
 
 Useful flags:
@@ -117,6 +116,17 @@ different signal on Windows.
 
 Speech plays on the PC, not in the headset. Every spoken line also shows in a
 small subtitle window (pygame), with the last four lines and their times.
+
+The voice is [Piper](https://github.com/OHF-Voice/piper1-gpl), a small neural
+model that runs offline on the CPU. We first used pyttsx3 with espeak-ng, which
+sounded robotic because espeak builds speech from rules, not recordings. Piper
+synthesizes a line in about a twentieth of its length, and each distinct line
+is cached, so there is no noticeable delay. The voice `en_GB-alba-medium` was
+picked by ear over `en_US-lessac` and `en_US-libritts_r`. Licenses: piper-tts
+is GPL-3.0, and the alba voice was trained on a CC BY 4.0 dataset.
+
+Each warning has two or three phrasings, picked at random and never the same
+one twice in a row, so repeated advice doesn't sound canned.
 
 The detector fires up to five events ten times a second, so the voice is
 paced. The constants are at the top of `feedback.py`:

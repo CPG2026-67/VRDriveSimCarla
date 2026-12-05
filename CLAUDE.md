@@ -136,7 +136,7 @@ CARLA 0.9.15, so they test the Python side but not our C++:
 pixi run test             # offline checks
 pixi run stock-server     # wait for it to load
 pixi run stock-driver     # terminal 2, drive the hero
-pixi run stock-session    # terminal 3, add --no-voice without espeak-ng
+pixi run stock-session    # terminal 3, run pixi run voice once first
 pixi run stock-stop
 ```
 
