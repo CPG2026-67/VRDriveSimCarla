@@ -196,6 +196,20 @@ def test_no_display_means_no_window() -> None:
     manager.handle_events(["collision"], now=0)
 
 
+def test_lines_go_to_given_subtitles() -> None:
+    subtitles = feedback.Subtitles()
+    with mock.patch.object(feedback, "SubtitleWindow") as window:
+        manager = FeedbackManager(use_voice=False, use_popup=False, use_gui=True,
+                                  subtitles=subtitles)
+    window.assert_not_called()
+    with mock.patch("time.time", return_value=100.0):
+        manager.handle_events(["collision"], now=100.0)
+        assert subtitles.current()[0] == "COLLISION DETECTED"
+    with mock.patch("time.time", return_value=100.0 + feedback.SHOW_S + 0.1):
+        assert subtitles.current() is None
+    assert len(subtitles.recent) == 1
+
+
 def test_most_serious_event_is_spoken_first() -> None:
     manager, said = spoken_lines()
     run(manager, ["harsh_braking", "overspeeding"], 0, 6)

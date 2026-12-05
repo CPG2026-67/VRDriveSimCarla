@@ -4,6 +4,13 @@ Krish Rally's `Carla_Driving` prototype (imported at `74b82ab14`), now connected
 to the VR pawn's hero car. Run the combined session from the repo root with
 `pixi run stock-session`, or `pixi run session` for the source build.
 
+On stock CARLA, `stock-session` runs `drive.py`: one window where you drive the
+hero with manual_control's keys (WASD, Esc to quit), with the feedback drawn as
+subtitles on top. The window can be resized or maximised, and F11 toggles full
+screen.
+After the size holds for 0.3 s the camera is respawned at that size, so the
+picture is rendered at the window's resolution instead of stretched.
+
 A rule-based (no ML) system that compares the player's driving to nearby
 NPC traffic in CARLA and gives real-time popup + voice feedback, then a
 final driving report.
@@ -42,6 +49,7 @@ CARLA
 | `report.py`          | Builds the end-of-session score + report from the CSV log    |
 | `main.py`            | Wires the whole pipeline together, runs the tick loop        |
 | `run_session.py`     | Hero, NPC traffic, feedback and cleanup in one command       |
+| `drive.py`           | Stock CARLA: drive and see feedback in one resizable window  |
 | `test_feedback_pipeline.py` | Offline checks, run with `pixi run test`              |
 
 ## Setup
@@ -114,8 +122,11 @@ different signal on Windows.
 
 ## Voice and subtitles
 
-Speech plays on the PC, not in the headset. Every spoken line also shows in a
-small subtitle window (pygame), with the last four lines and their times.
+Speech plays on the PC, not in the headset. Every spoken line is also shown
+as a subtitle. With `drive.py` it is drawn over the driving view, sized to the
+window. `run_session.py` on its own (the VR path, where Unreal draws the view)
+opens a small subtitle window (pygame) instead, with the last four lines and
+their times.
 
 The voice is [Piper](https://github.com/OHF-Voice/piper1-gpl), a small neural
 model that runs offline on the CPU. We first used pyttsx3 with espeak-ng, which

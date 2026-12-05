@@ -14,7 +14,7 @@ import textwrap
 import threading
 import time
 from pathlib import Path
-from typing import Callable
+from typing import Callable, Optional, Tuple
 
 # Dict order is priority: when several events are active, the first one is spoken.
 EVENT_MESSAGES = {
@@ -68,14 +68,38 @@ SHOW_S = 6.0  # how long the subtitle window keeps the current line up
 VOICE_MODEL = Path(__file__).resolve().parent / "voices" / "en_GB-alba-medium.onnx"
 
 
-class SubtitleWindow:
-    """Shows each spoken line on the PC screen. The caller pumps it from its own loop.
+class Subtitles:
+    """The line being spoken and the last few before it, for whoever draws them.
+
+    show() may be called from any thread; it only swaps a tuple and appends to a deque.
+    """
+
+    def __init__(self) -> None:
+        self.recent = collections.deque(maxlen=4)
+        self._current = None  # (title, text, shown_at)
+
+    def show(self, title: str, text: str) -> None:
+        """Puts a line up large and adds it to the recent list."""
+        self.recent.appendleft(f"{time.strftime('%H:%M:%S')}  {text}")
+        self._current = (title, text, time.time())
+
+    def current(self) -> Optional[Tuple[str, str]]:
+        """The (title, text) still on screen, or None once SHOW_S has passed."""
+        line = self._current
+        if line is None or time.time() - line[2] > SHOW_S:
+            return None
+        return line[:2]
+
+
+class SubtitleWindow(Subtitles):
+    """Shows each spoken line in its own window. The caller pumps it from its own loop.
 
     Uses pygame, already installed for manual_control.py. Tk from conda-forge was
     tried first, but its Linux build for Python 3.10 has no scalable fonts.
     """
 
     def __init__(self) -> None:
+        super().__init__()
         os.environ.setdefault("PYGAME_HIDE_SUPPORT_PROMPT", "1")
         import pygame  # here, so text-only runs never open a window
 
@@ -85,16 +109,7 @@ class SubtitleWindow:
         self._screen = pygame.display.set_mode((900, 240))
         pygame.display.set_caption("Driving instructor")
         self._fonts = [pygame.font.Font(None, size) for size in (48, 34, 24)]
-        self._lines = collections.deque(maxlen=4)
-        self._current = None
-        self._shown_at = 0.0
         self.pump()
-
-    def show(self, title: str, text: str) -> None:
-        """Puts a line up large and adds it to the recent list."""
-        self._lines.appendleft(f"{time.strftime('%H:%M:%S')}  {text}")
-        self._current = (title, text)
-        self._shown_at = time.time()
 
     def pump(self) -> None:
         """Redraws the window. Call it every tick from the thread that made it."""
@@ -105,15 +120,14 @@ class SubtitleWindow:
             pg.display.quit()
             self._screen = None
             return
-        if self._current and time.time() - self._shown_at > SHOW_S:
-            self._current = None
 
         rows = []  # (font, colour, text)
-        if self._current:
-            title, text = self._current
+        line = self.current()
+        if line:
+            title, text = line
             rows.append((0, (255, 204, 0), title))
             rows += [(1, (255, 255, 255), line) for line in textwrap.wrap(text, 48)]
-        rows += [(2, (140, 140, 140), line) for line in self._lines]
+        rows += [(2, (140, 140, 140), line) for line in self.recent]
 
         self._screen.fill((0, 0, 0))
         y = 16
@@ -125,15 +139,24 @@ class SubtitleWindow:
 
 
 class FeedbackManager:
-    def __init__(self, use_voice=True, use_popup=True, use_gui=False):
+    def __init__(self, use_voice=True, use_popup=True, use_gui=False, subtitles=None):
+        """Sets up feedback.
+
+        Args:
+            use_voice: Speak lines with Piper.
+            use_popup: Print lines to the terminal.
+            use_gui: Open a subtitle window. Ignored when subtitles is given.
+            subtitles: A Subtitles that someone else draws, e.g. the driver window.
+        """
         self.use_voice = use_voice
         self.use_popup = use_popup
         self._window = None
-        if use_gui:
+        if use_gui and subtitles is None:
             try:
-                self._window = SubtitleWindow()
+                self._window = subtitles = SubtitleWindow()
             except (ImportError, RuntimeError) as e:  # pygame.error is a RuntimeError
                 print(f"[FeedbackManager] No subtitle window: {e}")
+        self._subtitles = subtitles
         self._last_fired = {}
         self._last_line = {}
         self._since = {}
@@ -152,8 +175,8 @@ class FeedbackManager:
             self._ready.wait(3)
             if self.voice_error:
                 print(f"\n[FeedbackManager] VOICE OFF, text only: {self.voice_error}\n")
-                if self._window:
-                    self._window.show("VOICE OFF", f"Text only. {self.voice_error}")
+                if self._subtitles:
+                    self._subtitles.show("VOICE OFF", f"Text only. {self.voice_error}")
 
     @staticmethod
     def _load_voice() -> Callable[[str], None]:
@@ -165,6 +188,9 @@ class FeedbackManager:
         from piper import PiperVoice
 
         voice = PiperVoice.load(str(VOICE_MODEL))
+        # pygame.init() elsewhere starts the mixer at 44.1 kHz, and init() is then a
+        # no-op, so the voice would play at double speed. Nothing else uses the mixer.
+        pygame.mixer.quit()
         pygame.mixer.init(frequency=voice.config.sample_rate, size=-16, channels=1)
 
         @functools.lru_cache(maxsize=None)  # only a few dozen distinct lines exist
@@ -234,8 +260,8 @@ class FeedbackManager:
         self._last_fired[event] = now
         self._quiet_until = now + len(text) / CHARS_PER_S + GAP_S
         self._show_popup(title, text)
-        if self._window:
-            self._window.show(title, text)
+        if self._subtitles:
+            self._subtitles.show(title, text)
         self._speak(text)
 
     def _show_popup(self, title: str, text: str) -> None:

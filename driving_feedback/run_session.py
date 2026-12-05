@@ -13,12 +13,14 @@ import argparse
 import signal
 import subprocess
 import sys
+import threading
 from pathlib import Path
-from typing import Tuple
+from typing import List, Optional, Tuple
 
 import carla
 
 from carla_connection import find_heroes
+from feedback import Subtitles
 from main import main as run_feedback
 
 SPAWN_NPCS = Path(__file__).resolve().parents[1] / "PythonAPI/examples/spawn_vehicles.py"
@@ -81,7 +83,7 @@ def stop_traffic(traffic: subprocess.Popen) -> None:
         print(f"[session] NPC spawner (pid {traffic.pid}) is still cleaning up, not killing it.")
 
 
-def main() -> None:
+def parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Run one combined driving session")
     parser.add_argument("-n", "--vehicles", type=int, default=15, help="Number of NPC vehicles")
     parser.add_argument("--vehicle", default="vehicle.lincoln.mkz*",
@@ -92,7 +94,15 @@ def main() -> None:
     parser.add_argument("--no-voice", action="store_true")
     parser.add_argument("--no-gui", action="store_true", help="No subtitle window")
     parser.add_argument("--print-only", action="store_true")
-    args = parser.parse_args()
+    return parser.parse_args(argv)
+
+
+def run(
+    args: argparse.Namespace,
+    subtitles: Optional[Subtitles] = None,
+    stop: Optional[threading.Event] = None,
+) -> None:
+    """Runs the session. subtitles and stop are passed on to main.main."""
 
     feedback_args = [
         "--host", args.host, "--port", str(args.port), "--duration", str(args.duration),
@@ -115,7 +125,7 @@ def main() -> None:
               f"id={hero.id} model={hero.type_id}")
         wait_until_visible(world, hero)
         traffic = start_traffic(args)
-        run_feedback(feedback_args)
+        run_feedback(feedback_args, subtitles, stop)
     except KeyboardInterrupt:
         print("\n[session] Stopped during startup.")
     finally:
@@ -125,6 +135,10 @@ def main() -> None:
         finally:
             if created and hero.is_alive:
                 hero.destroy()
+
+
+def main() -> None:
+    run(parse_args())
 
 
 if __name__ == "__main__":

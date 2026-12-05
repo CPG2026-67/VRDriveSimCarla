@@ -135,10 +135,13 @@ CARLA 0.9.15, so they test the Python side but not our C++:
 ```bash
 pixi run test             # offline checks
 pixi run stock-server     # wait for it to load
-pixi run stock-driver     # terminal 2, drive the hero
-pixi run stock-session    # terminal 3, run pixi run voice once first
+pixi run stock-session    # terminal 2, drive with feedback; run pixi run voice once first
 pixi run stock-stop
 ```
+
+`stock-session` opens one resizable window: you drive the hero there and the
+spoken feedback shows as subtitles on top. `stock-driver` is plain
+manual_control with no feedback; don't run both, or there are two heroes.
 
 The source build needs access to Epic's private engine repo. Run `image`,
 `fetch-engine`, `fetch-content`, `up`, `build-engine`, `configure`, `build` and
