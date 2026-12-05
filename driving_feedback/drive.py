@@ -13,6 +13,7 @@ Usage: python drive.py --res 1280x720 -n 15 --duration 300
 
 import argparse
 import functools
+import os
 import sys
 import textwrap
 import threading
@@ -170,3 +171,9 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+    # Everything is cleaned up by now. Skip interpreter teardown: CARLA's tick thread
+    # (manual_control drops the callback id, so it can't be removed) and Piper's
+    # onnxruntime threads are still running, and tearing them down segfaults.
+    sys.stdout.flush()
+    sys.stderr.flush()
+    os._exit(0)
