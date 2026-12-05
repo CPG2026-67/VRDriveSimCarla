@@ -89,20 +89,20 @@ def demo_report_generation():
     print_header("DEMO 2: End-of-session report generation")
 
     fake_log_path = "demo_session_log.csv"
+    # (player speed, npc speed, events), each held for a second at 10 rows a second.
+    segments = [
+        (48, 49, ""),
+        (67, 50, "overspeeding"),
+        (55, 51, "lane_departure"),
+        (43, 47, "harsh_braking"),
+        (42, 44, ""),
+        (60, 42, "overspeeding|lane_departure|aggressive_steering"),
+    ]
     fake_rows = [
-        {"timestamp": 0.1, "player_speed": 48, "npc_avg_speed": 49, "lane_offset": 0.05,
-         "steering": 0.0, "brake": 0.0, "throttle": 0.5, "events": ""},
-        {"timestamp": 0.2, "player_speed": 67, "npc_avg_speed": 50, "lane_offset": 0.10,
-         "steering": 0.1, "brake": 0.0, "throttle": 0.6, "events": "overspeeding"},
-        {"timestamp": 0.3, "player_speed": 55, "npc_avg_speed": 51, "lane_offset": 0.72,
-         "steering": 0.2, "brake": 0.0, "throttle": 0.4, "events": "lane_departure"},
-        {"timestamp": 0.4, "player_speed": 43, "npc_avg_speed": 47, "lane_offset": 0.10,
-         "steering": 0.0, "brake": 0.9, "throttle": 0.0, "events": "harsh_braking"},
-        {"timestamp": 0.5, "player_speed": 42, "npc_avg_speed": 44, "lane_offset": 0.12,
-         "steering": 0.0, "brake": 0.0, "throttle": 0.2, "events": ""},
-        {"timestamp": 0.6, "player_speed": 60, "npc_avg_speed": 42, "lane_offset": 0.85,
-         "steering": 0.85, "brake": 0.0, "throttle": 0.5,
-         "events": "overspeeding|lane_departure|aggressive_steering"},
+        {"timestamp": (i * 10 + tick) / 10, "player_speed": speed,
+         "npc_avg_speed": npc, "events": events}
+        for i, (speed, npc, events) in enumerate(segments)
+        for tick in range(10)
     ]
 
     with open(fake_log_path, "w", newline="") as f:

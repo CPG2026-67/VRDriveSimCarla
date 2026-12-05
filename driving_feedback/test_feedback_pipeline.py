@@ -25,14 +25,20 @@ from report import build_report  # noqa: E402
 from run_session import get_or_spawn_hero  # noqa: E402
 
 
-def score(event_rows: list) -> int:
+def report(event_rows: list, speeds: list = None) -> tuple:
+    """(text, score, counts) for a log with one row per 0.1 s."""
+    speeds = speeds or [30] * len(event_rows)
     with tempfile.NamedTemporaryFile("w", suffix=".csv", delete=False) as f:
-        f.write("timestamp,events\n")
-        f.writelines(f"{i / 10},{events}\n" for i, events in enumerate(event_rows))
+        f.write("timestamp,player_speed,events\n")
+        f.writelines(f"{i / 10},{speeds[i]},{events}\n" for i, events in enumerate(event_rows))
     try:
-        return build_report(f.name, 60)[1]
+        return build_report(f.name, 60)
     finally:
         os.unlink(f.name)
+
+
+def score(event_rows: list, speeds: list = None) -> int:
+    return report(event_rows, speeds)[1]
 
 
 def telemetry(**changes) -> dict:
@@ -62,14 +68,26 @@ def raises_runtime_error(func) -> bool:
     return False
 
 
-def test_report_counts_event_starts() -> None:
-    demo = ["", "overspeeding", "lane_departure", "harsh_braking", "",
-            "overspeeding|lane_departure|aggressive_steering"]
-    assert score(demo) == 74
-    assert score(["overspeeding"] * 20) == 95
-    assert score(["overspeeding"] * 5 + [""] + ["overspeeding"] * 5) == 90
+def test_report_counts_sustained_events_once() -> None:
+    held = 6  # rows, 0.0 to 0.5 s
+    assert score(["overspeeding"] * 200) == 95
+    assert score(["overspeeding"] * held + [""] + ["overspeeding"] * held) == 90
+    assert score((["lane_departure"] * 5 + [""]) * 10) == 100, "scored 0.4 s flickers"
     # A second event starting must not recount the one already in progress.
-    assert score(["overspeeding", "overspeeding|harsh_braking", "overspeeding"]) == 92
+    assert score(["overspeeding"] * held + ["overspeeding|harsh_braking"] * held) == 93
+    assert score(["lane_departure|aggressive_steering"] * held) == 95
+
+
+def test_one_crash_counts_once() -> None:
+    burst = ["collision", "", "", "collision"] + ["collision"] * 20
+    assert report(burst)[2]["collision"] == 1
+    assert report(["collision"] + [""] * 40 + ["collision"])[2]["collision"] == 2
+
+
+def test_collisions_while_standing_are_not_scored() -> None:
+    assert score(["", "collision"], [0, 0]) == 100
+    # Moving just before the hit, stopped dead on the row that logs it.
+    assert score(["", "collision"], [30, 0]) == 75
 
 
 def test_only_the_hero_is_monitored() -> None:
@@ -249,6 +267,11 @@ def test_missing_speech_falls_back_to_text() -> None:
         # Known by the time the constructor returns, so it can be reported at startup.
         assert not manager.use_voice and "pixi run voice" in manager.voice_error
         manager.handle_events(["collision"])
+
+
+def test_a_collision_fails_the_drive() -> None:
+    text, points, _ = report(["collision"])
+    assert points == 75 and "Overall: Fail (collision)" in text, text
 
 
 if __name__ == "__main__":
