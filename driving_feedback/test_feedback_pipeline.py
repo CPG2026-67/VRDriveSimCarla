@@ -118,10 +118,8 @@ def test_slow_speech_does_not_block() -> None:
 def test_missing_speech_falls_back_to_text() -> None:
     with mock.patch.dict(sys.modules, {"pyttsx3": None}):
         manager = FeedbackManager(use_popup=False)
-        deadline = time.time() + 2
-        while manager.use_voice and time.time() < deadline:
-            time.sleep(0.01)
-        assert not manager.use_voice
+        # Known by the time the constructor returns, so it can be reported at startup.
+        assert not manager.use_voice and manager.voice_error
         manager.handle_events(["collision"])
 
 
