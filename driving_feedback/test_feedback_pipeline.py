@@ -119,6 +119,22 @@ def test_slow_speech_does_not_block() -> None:
         release.set()
 
 
+def test_early_return_keeps_the_gap() -> None:
+    # pyttsx3 2.99's espeak driver returns from its first runAndWait() at once,
+    # while the audio is still playing.
+    engine = mock.Mock()
+    with mock.patch.dict(sys.modules, {"pyttsx3": mock.Mock(init=lambda: engine)}):
+        manager = FeedbackManager(use_popup=False)
+        start = time.time()
+        manager.handle_events(["collision"])
+        deadline = start + 2
+        while not engine.runAndWait.called and time.time() < deadline:
+            time.sleep(0.01)
+        time.sleep(0.05)  # let the worker update the quiet time
+    text = feedback.EVENT_MESSAGES["collision"]["text"]
+    assert manager._quiet_until >= start + len(text) / feedback.CHARS_PER_S + feedback.GAP_S
+
+
 def run(manager: FeedbackManager, events: list, start: int, stop: int) -> None:
     """Feeds the same events for ticks start..stop-1, 10 ticks a second."""
     for tick in range(start, stop):

@@ -143,7 +143,10 @@ class FeedbackManager:
                 self._busy = True
                 engine.runAndWait()
                 self._busy = False
-                self._quiet_until = time.time() + GAP_S
+                # Only ever extend the quiet time. pyttsx3 2.99's espeak driver returns
+                # from the first runAndWait() before the audio ends, and the estimate
+                # made in handle_events covers that.
+                self._quiet_until = max(self._quiet_until, time.time() + GAP_S)
         except Exception as e:  # pyttsx3 drivers raise many different errors
             self.use_voice = False
             self.voice_error = str(e) or type(e).__name__
