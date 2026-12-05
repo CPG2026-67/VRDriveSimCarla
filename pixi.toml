@@ -29,8 +29,11 @@ stock-stop = "docker compose --profile stock rm -sf stock"
 carla = "==0.9.15"
 
 [feature.stock.tasks]
-stock-driver = "docker compose --profile stock ps --status running --services | grep -qx stock || (echo 'stock server is not running, run: pixi run stock-server' && false) && mkdir -p Temp && docker compose --profile stock cp stock:/home/carla/PythonAPI/examples/manual_control.py Temp/stock_manual_control.py && python Temp/stock_manual_control.py"
-stock-session = { cmd = "python run_session.py", cwd = "driving_feedback" }
+# manual_control.py must match the server, so it is copied from the server's container.
+_manual-control = "docker compose --profile stock ps --status running --services | grep -qx stock || (echo 'stock server is not running, run: pixi run stock-server' && false) && mkdir -p Temp && docker compose --profile stock cp stock:/home/carla/PythonAPI/examples/manual_control.py Temp/stock_manual_control.py"
+stock-driver = { cmd = "python Temp/stock_manual_control.py", depends-on = ["_manual-control"] }
+# One window: drive the hero, with subtitles drawn on top. Resize it or make it full screen.
+stock-session = { cmd = "python drive.py", cwd = "driving_feedback", depends-on = ["_manual-control"] }
 test = { cmd = "python -B test_feedback_pipeline.py", cwd = "driving_feedback" }
 
 # Our CARLA 0.10 source build. Needs access to Epic's private engine repo.
