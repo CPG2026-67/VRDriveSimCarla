@@ -165,6 +165,9 @@ class FeedbackManager:
         from piper import PiperVoice
 
         voice = PiperVoice.load(str(VOICE_MODEL))
+        # pygame.init() elsewhere starts the mixer at 44.1 kHz, and init() is then a
+        # no-op, so the voice would play at double speed. Nothing else uses the mixer.
+        pygame.mixer.quit()
         pygame.mixer.init(frequency=voice.config.sample_rate, size=-16, channels=1)
 
         @functools.lru_cache(maxsize=None)  # only a few dozen distinct lines exist
