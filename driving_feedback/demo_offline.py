@@ -28,38 +28,38 @@ def demo_event_detection():
     scenarios = [
         {
             "label": "Normal driving (should trigger nothing)",
-            "player": {"speed": 48, "steering": 0.05, "brake": 0.0, "lane_offset": 0.05},
+            "player": {"speed": 48, "lane_offset": 0.05},
             "npc": {"npc_count": 3, "avg_speed": 47, "avg_lane_offset": 0.03},
             "collision": False,
         },
         {
             "label": "Driving much faster than nearby traffic",
-            "player": {"speed": 68, "steering": 0.1, "brake": 0.0, "lane_offset": 0.1},
+            "player": {"speed": 68, "lane_offset": 0.1},
             "npc": {"npc_count": 4, "avg_speed": 50, "avg_lane_offset": 0.05},
             "collision": False,
         },
         {
             "label": "Drifting out of the lane",
-            "player": {"speed": 50, "steering": 0.2, "brake": 0.0, "lane_offset": 0.8},
+            "player": {"speed": 50, "lane_offset": 1.1},
             "npc": {"npc_count": 2, "avg_speed": 49, "avg_lane_offset": 0.02},
             "collision": False,
         },
         {
             "label": "Slamming the brakes and jerking the wheel at once",
-            "player": {"speed": 40, "steering": 0.9, "brake": 0.95, "lane_offset": 0.15},
+            "player": {"speed": 40, "lane_offset": 0.15, "decel": 6.5, "lateral_accel": 4.5},
             "npc": {"npc_count": 3, "avg_speed": 45, "avg_lane_offset": 0.05},
             "collision": False,
         },
         {
             "label": "Collision detected",
-            "player": {"speed": 30, "steering": 0.1, "brake": 0.5, "lane_offset": 0.1},
+            "player": {"speed": 30, "lane_offset": 0.1},
             "npc": {"npc_count": 2, "avg_speed": 40, "avg_lane_offset": 0.02},
             "collision": True,
         },
         {
             "label": "Empty road, no NPCs anywhere -- falls back to default "
                       "reference speed instead of skipping the check",
-            "player": {"speed": 75, "steering": 0.1, "brake": 0.0, "lane_offset": 0.1},
+            "player": {"speed": 75, "lane_offset": 0.1},
             "npc": {"npc_count": 0, "avg_speed": DEFAULT_REFERENCE_SPEED_KMH,
                     "avg_lane_offset": DEFAULT_REFERENCE_LANE_OFFSET_M,
                     "radius_used": None, "used_default": True},
@@ -67,7 +67,11 @@ def demo_event_detection():
         },
     ]
 
+    # Readings every scenario shares unless it overrides them.
+    cruising = {"decel": 0.0, "lateral_accel": 0.0, "lane_margin": 0.8, "in_junction": False}
+
     for i, scenario in enumerate(scenarios, start=1):
+        scenario["player"] = {**cruising, **scenario["player"]}
         events = detect_events(
             scenario["player"], scenario["npc"], collision_flag=scenario["collision"]
         )

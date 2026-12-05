@@ -45,6 +45,33 @@ def get_lane_offset(vehicle, carla_map):
     return signed_offset
 
 
+def get_motion_state(vehicle):
+    """
+    What the car is doing, in m/s^2, whatever the input device. decel is
+    positive while slowing down; lateral_accel is unsigned.
+    """
+    accel = vehicle.get_acceleration()
+    transform = vehicle.get_transform()
+    forward = transform.get_forward_vector()
+    right = transform.get_right_vector()
+    return {
+        "decel": -(accel.x * forward.x + accel.y * forward.y + accel.z * forward.z),
+        "lateral_accel": abs(accel.x * right.x + accel.y * right.y + accel.z * right.z),
+    }
+
+
+def get_lane_state(vehicle, carla_map):
+    """
+    lane_margin is the offset from lane center at which the side of the car
+    reaches the line, so it depends on both the road and the vehicle.
+    """
+    waypoint = carla_map.get_waypoint(vehicle.get_location(), project_to_road=True)
+    return {
+        "lane_margin": waypoint.lane_width / 2 - vehicle.bounding_box.extent.y,
+        "in_junction": waypoint.is_junction,
+    }
+
+
 def get_player_telemetry(vehicle, carla_map):
     """
     Returns a single dict with everything the rule engine and logger need.
@@ -57,4 +84,6 @@ def get_player_telemetry(vehicle, carla_map):
         "brake": control["brake"],
         "position": get_position(vehicle),
         "lane_offset": get_lane_offset(vehicle, carla_map),
+        **get_motion_state(vehicle),
+        **get_lane_state(vehicle, carla_map),
     }

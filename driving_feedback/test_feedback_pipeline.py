@@ -35,6 +35,17 @@ def score(event_rows: list) -> int:
         os.unlink(f.name)
 
 
+def telemetry(**changes) -> dict:
+    """A car cruising cleanly, with the given readings changed."""
+    clean = {"speed": 30, "steering": 0, "brake": 0, "lane_offset": 0, "decel": 0,
+             "lateral_accel": 0, "lane_margin": 0.8, "in_junction": False}
+    return {**clean, **changes}
+
+
+def events_for(npc=30, **changes) -> list:
+    return detect_events(telemetry(**changes), {"avg_speed": npc})
+
+
 def fake_world(*roles: str) -> mock.Mock:
     vehicles = [mock.Mock(attributes={"role_name": role}) for role in roles]
     world = mock.Mock()
@@ -77,14 +88,29 @@ def test_session_reuses_one_hero() -> None:
     assert raises_runtime_error(lambda: get_or_spawn_hero(fake_world("hero", "hero"), "vehicle.*"))
 
 
-def test_speeding_rule_is_unchanged() -> None:
+def test_speeding_compares_with_moving_traffic() -> None:
     def speeding(player: float, npc) -> bool:
-        telemetry = {"speed": player, "lane_offset": 0, "brake": 0, "steering": 0}
-        return "overspeeding" in detect_events(telemetry, {"avg_speed": npc})
+        return "overspeeding" in events_for(npc, speed=player)
 
     assert speeding(61, 50) and not speeding(60, 50) and not speeding(90, None)
-    # Known gaps in the NPC-only rule.
-    assert speeding(48, 0) and not speeding(120, 120)
+    assert speeding(26, 15) and not speeding(48, 14) and not speeding(16, 0)
+    # Known gap in the NPC-only rule.
+    assert not speeding(120, 120)
+
+
+def test_faults_come_from_what_the_car_does() -> None:
+    assert events_for() == []
+    # Pedal and wheel hard over, but the car is barely reacting.
+    assert events_for(brake=1.0, steering=0.9) == []
+    assert events_for(decel=4.0) == ["harsh_braking"]
+    assert events_for(decel=-6.0) == [], "hard acceleration is not braking"
+    assert events_for(lateral_accel=4.0) == ["aggressive_steering"]
+
+
+def test_lane_departure_needs_a_wheel_over_the_line() -> None:
+    assert events_for(lane_offset=0.7) == []
+    assert events_for(lane_offset=-0.9) == ["lane_departure"]
+    assert events_for(lane_offset=0.9, in_junction=True) == []
 
 
 def test_slow_speech_does_not_block() -> None:

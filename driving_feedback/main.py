@@ -77,7 +77,7 @@ def main(
         log_file = open(LOG_PATH, "w", newline="")
         writer = csv.DictWriter(log_file, fieldnames=[
             "timestamp", "player_speed", "npc_avg_speed",
-            "lane_offset", "steering", "brake", "throttle", "events",
+            "lane_offset", "steering", "brake", "throttle", "decel", "lateral_accel", "events",
         ])
         writer.writeheader()
         collision_sensor = connection.attach_collision_sensor(on_collision)
@@ -127,6 +127,8 @@ def main(
                     "steering": round(player_telemetry["steering"], 3),
                     "brake": round(player_telemetry["brake"], 3),
                     "throttle": round(player_telemetry["throttle"], 3),
+                    "decel": round(player_telemetry["decel"], 2),
+                    "lateral_accel": round(player_telemetry["lateral_accel"], 2),
                     "events": "|".join(events),
                 })
 
