@@ -14,7 +14,7 @@ numpy = "<2"
 
 [feature.client.pypi-dependencies]
 pygame = ">=2.6.1, <3"
-pyttsx3 = "*" # also needs the system package espeak-ng, or use --no-voice
+pyttsx3 = "*" # needs espeak-ng from the OS (pacman/apt), not on conda-forge; or --no-voice
 
 # Stock CARLA 0.9.15: traffic, feedback and reports, without the C++ VR code.
 

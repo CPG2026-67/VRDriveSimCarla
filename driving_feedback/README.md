@@ -57,6 +57,14 @@ CARLA
    version. If `pip install carla` doesn't work for your version, use
    the `.whl` file shipped inside your CARLA installation's `PythonAPI`
    folder instead (`pip install <path-to-carla-whl>`).
+3. On Linux, install the speech engine. pyttsx3 can't speak without it, and
+   conda-forge doesn't package it, so pixi can't either:
+   ```bash
+   sudo pacman -S espeak-ng      # Arch, CachyOS
+   sudo apt install espeak-ng    # Ubuntu
+   ```
+   Windows uses its built-in SAPI5 voices. If the voice can't start, the
+   session prints `VOICE OFF` with the reason and carries on with text.
 
 ## Recommended build order
 
@@ -80,6 +88,7 @@ writes `driving_report.txt` with the final score at the end.
 
 Useful flags:
 - `--no-voice`: popups only, no speech
+- `--no-gui`: no subtitle window, e.g. over SSH
 - `--host` / `--port`: if CARLA isn't on `127.0.0.1:2000`
 - `--duration <seconds>`: session length
 
@@ -101,10 +110,28 @@ Scoring penalties live in `report.py` (`SCORE_PENALTIES`).
 Each event counts once when it starts, however long it lasts. A value that
 moves back and forth across a threshold still counts as separate events.
 
-Speech plays on the PC and needs `espeak-ng` on Linux. Without it, feedback is
-text only. While a message is being spoken, one more can wait. Any others are
-text only, including collisions. `run_session.py` has only been tested on Linux.
-Stopping traffic needs a different signal on Windows.
+`run_session.py` has only been tested on Linux. Stopping traffic needs a
+different signal on Windows.
+
+## Voice and subtitles
+
+Speech plays on the PC, not in the headset. Every spoken line also shows in a
+small subtitle window (pygame), with the last four lines and their times.
+
+The detector fires up to five events ten times a second, so the voice is
+paced. The constants are at the top of `feedback.py`:
+
+| Constant | Default | Why |
+|---|---|---|
+| `GAP_S` | 3 s | Silence after each line, so the driver can act on it before hearing the next one |
+| `REPEAT_S` | 15 s | The same advice isn't repeated sooner, so a held condition doesn't nag |
+| `HOLD_S` | 0.5 s | A condition must last 5 ticks, so a value flickering over a threshold isn't spoken |
+
+When several events are active, the most serious is spoken: collision, lane
+departure, speeding, steering, braking. A collision skips the gap and waits
+for the current line at most. Nothing else waits, so nothing is spoken late.
+These are starting values picked by hand, not tuned in a study. The CSV log
+and report still count every event, whatever was spoken.
 
 ## Deliberately left out
 
