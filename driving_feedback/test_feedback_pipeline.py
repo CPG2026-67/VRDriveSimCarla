@@ -19,6 +19,7 @@ sys.modules["carla"] = fake_carla
 
 from carla_connection import CarlaConnection  # noqa: E402
 from event_detector import detect_events  # noqa: E402
+import feedback  # noqa: E402
 from feedback import FeedbackManager  # noqa: E402
 from report import build_report  # noqa: E402
 from run_session import get_or_spawn_hero  # noqa: E402
@@ -103,16 +104,58 @@ def test_slow_speech_does_not_block() -> None:
     engine.runAndWait.side_effect = run_and_wait
     with mock.patch.dict(sys.modules, {"pyttsx3": mock.Mock(init=init)}):
         manager = FeedbackManager(use_popup=False)
-        manager.handle_events(["overspeeding"])
+        manager.handle_events(["overspeeding"], now=0)
+        manager.handle_events(["overspeeding"], now=1)
         assert speaking.wait(2), "speech never started"
 
         start = time.time()
-        manager.handle_events(["harsh_braking", "lane_departure", "collision"])
+        manager.handle_events(["harsh_braking", "lane_departure"], now=1.1)
+        manager.handle_events(["harsh_braking", "lane_departure"], now=2)
+        assert manager._speech.qsize() == 0, "queued a line while another was playing"
+        manager.handle_events(["harsh_braking", "lane_departure", "collision"], now=2.1)
         assert time.time() - start < 0.1, "speech blocked the monitoring loop"
-        assert manager._speech.qsize() == 1
+        assert manager._speech.qsize() == 1, "a collision should wait behind the current line"
         assert len(threads) == 1 and threading.get_ident() not in threads
-        assert manager._on_cooldown("overspeeding")
         release.set()
+
+
+def run(manager: FeedbackManager, events: list, start: int, stop: int) -> None:
+    """Feeds the same events for ticks start..stop-1, 10 ticks a second."""
+    for tick in range(start, stop):
+        manager.handle_events(events, now=tick / 10)
+
+
+def spoken_lines() -> tuple:
+    """A text-only manager and the (title, time) of every line it speaks."""
+    manager = FeedbackManager(use_voice=False, use_popup=False)
+    said = []
+    manager._show_popup = lambda m: said.append((m["title"], max(manager._last_fired.values())))
+    return manager, said
+
+
+def test_voice_is_paced() -> None:
+    manager, said = spoken_lines()
+    run(manager, ["lane_departure"], 0, 4)
+    run(manager, [], 4, 5)
+    assert said == [], "a 0.4 s flicker was spoken"
+    run(manager, ["lane_departure"], 5, 11)
+    assert said == [("MAINTAIN YOUR LANE", 1.0)], said
+
+    run(manager, ["lane_departure", "overspeeding"], 11, 40)
+    assert len(said) == 1, "spoke again inside the gap"
+    run(manager, ["collision", "overspeeding"], 40, 41)
+    assert said[-1] == ("COLLISION DETECTED", 4.0), "a collision must skip the gap"
+
+    run(manager, ["overspeeding"], 41, 300)
+    slow = [t for title, t in said if title == "SLOW DOWN"]
+    assert len(slow) == 2 and slow[0] >= 4.0 + feedback.GAP_S, said
+    assert slow[1] - slow[0] >= feedback.REPEAT_S, "repeated the same advice too soon"
+
+
+def test_most_serious_event_is_spoken_first() -> None:
+    manager, said = spoken_lines()
+    run(manager, ["harsh_braking", "overspeeding"], 0, 6)
+    assert [title for title, _ in said] == ["SLOW DOWN"]
 
 
 def test_missing_speech_falls_back_to_text() -> None:

@@ -98,7 +98,7 @@ def main(argv: Optional[List[str]] = None) -> None:
                 )
                 collision_flags["hit"] = False
 
-                feedback.handle_events(events)
+                feedback.handle_events(events, player_telemetry)
 
                 writer.writerow({
                     "timestamp": round(time.time() - start_time, 2),

@@ -4,36 +4,40 @@ Turns detected events into a popup message and (optionally) speech.
 Voice uses pyttsx3, which runs fully offline (no API key / internet needed).
 """
 
+import math
 import queue
 import threading
 import time
 
+# Dict order is priority: when several events are active, the first one is spoken.
 EVENT_MESSAGES = {
-    "overspeeding": {
-        "title": "SLOW DOWN",
-        "text": "You are driving significantly faster than nearby traffic.",
+    "collision": {
+        "title": "COLLISION DETECTED",
+        "text": "Contact with another object was detected.",
     },
     "lane_departure": {
         "title": "MAINTAIN YOUR LANE",
         "text": "You are drifting away from the lane center.",
     },
-    "harsh_braking": {
-        "title": "BRAKE EARLIER",
-        "text": "You are braking harder than necessary. Anticipate traffic sooner.",
+    "overspeeding": {
+        "title": "SLOW DOWN",
+        "text": "You are driving significantly faster than nearby traffic.",
     },
     "aggressive_steering": {
         "title": "STEER SMOOTHLY",
         "text": "Your steering input is too sharp for the current speed.",
     },
-    "collision": {
-        "title": "COLLISION DETECTED",
-        "text": "Contact with another object was detected.",
+    "harsh_braking": {
+        "title": "BRAKE EARLIER",
+        "text": "You are braking harder than necessary. Anticipate traffic sooner.",
     },
 }
 
-# Minimum gap (seconds) between repeated popups/voice lines for the SAME
-# event, so a persistent condition doesn't spam feedback every 100 ms.
-COOLDOWN_SECONDS = 5.0
+# Pacing. Chosen defaults, not tuned in a user study; adjust after test drives.
+GAP_S = 3.0  # silence after a line ends, so the driver can act on it
+REPEAT_S = 15.0  # the same advice is not repeated sooner than this
+HOLD_S = 0.5  # a condition must last 5 ticks before it is spoken; collisions are instant
+CHARS_PER_S = 15  # rough espeak speed at rate 200, for timing when the voice is off
 
 
 class FeedbackManager:
@@ -41,9 +45,11 @@ class FeedbackManager:
         self.use_voice = use_voice
         self.use_popup = use_popup
         self._last_fired = {}
-        # Only one message can wait. The rest are text only, so advice isn't
-        # spoken late. This can drop a collision message; use a priority queue
-        # if that matters.
+        self._since = {}
+        self._quiet_until = 0.0
+        self._busy = False
+        # Lines are only queued while the engine is idle, except a collision,
+        # which may wait behind the current line. So nothing is spoken late.
         self._speech = queue.Queue(maxsize=1)
         self._ready = threading.Event()
         self.voice_error = None
@@ -66,7 +72,10 @@ class FeedbackManager:
             self._ready.set()
             while True:
                 engine.say(self._speech.get())
+                self._busy = True
                 engine.runAndWait()
+                self._busy = False
+                self._quiet_until = time.time() + GAP_S
         except Exception as e:  # pyttsx3 drivers raise many different errors
             self.use_voice = False
             self.voice_error = str(e) or type(e).__name__
@@ -74,24 +83,34 @@ class FeedbackManager:
                 print(f"[FeedbackManager] Voice disabled, text only: {self.voice_error}")
             self._ready.set()
 
-    def _on_cooldown(self, event):
-        last = self._last_fired.get(event, 0)
-        return (time.time() - last) < COOLDOWN_SECONDS
+    def handle_events(self, events, telemetry=None, now=None):
+        """Speaks at most one event, if it is held, not repeated and the driver had a break.
 
-    def _mark_fired(self, event):
-        self._last_fired[event] = time.time()
+        Args:
+            events: Event names active this tick.
+            telemetry: Player telemetry for this tick, used to word some messages.
+            now: Current time in seconds; tests pass it in.
+        """
+        now = time.time() if now is None else now
+        # Start time of each event that has been active on every tick since.
+        self._since = {e: self._since.get(e, now) for e in events}
 
-    def handle_events(self, events):
-        for event in events:
-            if event not in EVENT_MESSAGES:
+        for event in EVENT_MESSAGES:
+            started = self._since.get(event)
+            if started is None or now - self._last_fired.get(event, -math.inf) < REPEAT_S:
                 continue
-            if self._on_cooldown(event):
-                continue
+            if event == "collision" or now - started >= HOLD_S:
+                break
+        else:
+            return
 
-            message = EVENT_MESSAGES[event]
-            self._show_popup(message)
-            self._speak(message["text"])
-            self._mark_fired(event)
+        if event != "collision" and (self._busy or now < self._quiet_until):
+            return
+        message = EVENT_MESSAGES[event]
+        self._last_fired[event] = now
+        self._quiet_until = now + len(message["text"]) / CHARS_PER_S + GAP_S
+        self._show_popup(message)
+        self._speak(message["text"])
 
     def _show_popup(self, message):
         if not self.use_popup:
@@ -106,4 +125,4 @@ class FeedbackManager:
         try:
             self._speech.put_nowait(text)
         except queue.Full:
-            pass  # already printed by _show_popup
+            pass  # only when a collision follows a collision; already printed
