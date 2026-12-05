@@ -1,2 +1,3 @@
 carla
-pyttsx3
+piper-tts
+pygame

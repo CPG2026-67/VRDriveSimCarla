@@ -14,7 +14,10 @@ numpy = "<2"
 
 [feature.client.pypi-dependencies]
 pygame = ">=2.6.1, <3"
-pyttsx3 = "*" # needs espeak-ng from the OS (pacman/apt), not on conda-forge; or --no-voice
+piper-tts = ">=1.3, <2" # offline neural voice, GPL-3.0; get a model with pixi run voice
+
+[feature.client.tasks]
+voice = { cmd = "python -m piper.download_voices --data-dir voices en_GB-alba-medium", cwd = "driving_feedback" }
 
 # Stock CARLA 0.9.15: traffic, feedback and reports, without the C++ VR code.
 

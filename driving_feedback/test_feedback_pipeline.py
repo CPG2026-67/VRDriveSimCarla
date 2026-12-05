@@ -91,18 +91,16 @@ def test_slow_speech_does_not_block() -> None:
     speaking, release = threading.Event(), threading.Event()
     threads = set()
 
-    def init() -> mock.Mock:
+    def load_voice() -> callable:
         threads.add(threading.get_ident())
-        return engine
+        return speak
 
-    def run_and_wait() -> None:
+    def speak(text: str) -> None:
         threads.add(threading.get_ident())
         speaking.set()
         release.wait(5)
 
-    engine = mock.Mock()
-    engine.runAndWait.side_effect = run_and_wait
-    with mock.patch.dict(sys.modules, {"pyttsx3": mock.Mock(init=init)}):
+    with mock.patch.object(FeedbackManager, "_load_voice", staticmethod(load_voice)):
         manager = FeedbackManager(use_popup=False)
         manager.handle_events(["overspeeding"], now=0)
         manager.handle_events(["overspeeding"], now=1)
@@ -119,16 +117,15 @@ def test_slow_speech_does_not_block() -> None:
         release.set()
 
 
-def test_early_return_keeps_the_gap() -> None:
-    # pyttsx3 2.99's espeak driver returns from its first runAndWait() at once,
-    # while the audio is still playing.
-    engine = mock.Mock()
-    with mock.patch.dict(sys.modules, {"pyttsx3": mock.Mock(init=lambda: engine)}):
+def test_worker_never_shortens_the_gap() -> None:
+    # An engine that returns before its audio ends, like pyttsx3 2.99 with espeak did.
+    speak = mock.Mock()
+    with mock.patch.object(FeedbackManager, "_load_voice", staticmethod(lambda: speak)):
         manager = FeedbackManager(use_popup=False)
         start = time.time()
         manager.handle_events(["collision"])
         deadline = start + 2
-        while not engine.runAndWait.called and time.time() < deadline:
+        while not speak.called and time.time() < deadline:
             time.sleep(0.01)
         time.sleep(0.05)  # let the worker update the quiet time
     text = feedback.EVENT_MESSAGES["collision"]["text"]
@@ -194,10 +191,11 @@ def test_most_serious_event_is_spoken_first() -> None:
 
 
 def test_missing_speech_falls_back_to_text() -> None:
-    with mock.patch.dict(sys.modules, {"pyttsx3": None}):
+    missing = feedback.VOICE_MODEL.with_name("not-downloaded.onnx")
+    with mock.patch.object(feedback, "VOICE_MODEL", missing):
         manager = FeedbackManager(use_popup=False)
         # Known by the time the constructor returns, so it can be reported at startup.
-        assert not manager.use_voice and manager.voice_error
+        assert not manager.use_voice and "pixi run voice" in manager.voice_error
         manager.handle_events(["collision"])
 
 

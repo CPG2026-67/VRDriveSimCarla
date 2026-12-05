@@ -1,16 +1,19 @@
 """
 feedback.py
 Turns detected events into a popup message and (optionally) speech.
-Voice uses pyttsx3, which runs fully offline (no API key / internet needed).
+Voice uses Piper, a neural voice that runs fully offline (no API key or internet).
 """
 
 import collections
+import functools
 import math
 import os
 import queue
 import textwrap
 import threading
 import time
+from pathlib import Path
+from typing import Callable
 
 # Dict order is priority: when several events are active, the first one is spoken.
 EVENT_MESSAGES = {
@@ -40,8 +43,12 @@ EVENT_MESSAGES = {
 GAP_S = 3.0  # silence after a line ends, so the driver can act on it
 REPEAT_S = 15.0  # the same advice is not repeated sooner than this
 HOLD_S = 0.5  # a condition must last 5 ticks before it is spoken; collisions are instant
-CHARS_PER_S = 15  # rough espeak speed at rate 200, for timing when the voice is off
+CHARS_PER_S = 15  # alba speaks about 17 a second; erring slow keeps the gap
 SHOW_S = 6.0  # how long the subtitle window keeps the current line up
+
+# Downloaded by `pixi run voice`, not committed. Picked by ear from three Piper
+# voices; the dataset is CC BY 4.0.
+VOICE_MODEL = Path(__file__).resolve().parent / "voices" / "en_GB-alba-medium.onnx"
 
 
 class SubtitleWindow:
@@ -126,28 +133,48 @@ class FeedbackManager:
             # not later from the worker, where it scrolls away under the popups.
             self._ready.wait(3)
             if self.voice_error:
-                print(f"\n[FeedbackManager] VOICE OFF, text only: {self.voice_error}\n"
-                      f"[FeedbackManager] On Linux install espeak-ng "
-                      f"(sudo pacman -S espeak-ng, or sudo apt install espeak-ng).\n")
+                print(f"\n[FeedbackManager] VOICE OFF, text only: {self.voice_error}\n")
                 if self._window:
                     self._window.show("VOICE OFF", f"Text only. {self.voice_error}")
 
+    @staticmethod
+    def _load_voice() -> Callable[[str], None]:
+        """Loads the Piper voice and returns speak(text), which blocks until the line ends."""
+        if not VOICE_MODEL.exists():
+            raise FileNotFoundError(f"no voice model at {VOICE_MODEL}, run: pixi run voice")
+        os.environ.setdefault("PYGAME_HIDE_SUPPORT_PROMPT", "1")
+        import pygame
+        from piper import PiperVoice
+
+        voice = PiperVoice.load(str(VOICE_MODEL))
+        pygame.mixer.init(frequency=voice.config.sample_rate, size=-16, channels=1)
+
+        @functools.lru_cache(maxsize=None)  # only a few dozen distinct lines exist
+        def render(text: str) -> "pygame.mixer.Sound":
+            audio = b"".join(chunk.audio_int16_bytes for chunk in voice.synthesize(text))
+            return pygame.mixer.Sound(buffer=audio)
+
+        def speak(text: str) -> None:
+            channel = render(text).play()
+            while channel.get_busy():
+                time.sleep(0.02)
+
+        return speak
+
     def _speech_worker(self) -> None:
-        """Owns the speech engine, because runAndWait() blocks its thread."""
+        """Owns the voice, because speaking blocks its thread."""
         try:
-            import pyttsx3
-            engine = pyttsx3.init()
+            speak = self._load_voice()
             self._ready.set()
             while True:
-                engine.say(self._speech.get())
+                text = self._speech.get()
                 self._busy = True
-                engine.runAndWait()
+                speak(text)
                 self._busy = False
-                # Only ever extend the quiet time. pyttsx3 2.99's espeak driver returns
-                # from the first runAndWait() before the audio ends, and the estimate
-                # made in handle_events covers that.
+                # Only ever extend the quiet time set in handle_events, in case an
+                # engine returns before its audio ends.
                 self._quiet_until = max(self._quiet_until, time.time() + GAP_S)
-        except Exception as e:  # pyttsx3 drivers raise many different errors
+        except Exception as e:  # piper, onnxruntime and pygame raise many error types
             self.use_voice = False
             self.voice_error = str(e) or type(e).__name__
             if self._ready.is_set():  # failed mid-session; startup failures print in __init__
