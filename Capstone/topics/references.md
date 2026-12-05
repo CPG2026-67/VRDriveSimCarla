@@ -1,8 +1,16 @@
-# Citations
+# References and citations
 
-Reports and proposals use IEEE style. Summary of
-[`ieee-reference-guide.txt`](sources/2026-08-ieee-reference-guide.txt); the report's
-layout rules for the reference list are in [`report.md`](report.md).
+Every proposal and report cites its sources in IEEE style. The rules below
+summarise the [IEEE guide](../sources/2026-08-ieee-reference-guide.txt); the layout of the reference list in a report is in
+[`report-formatting.md`](report-formatting.md).
+
+## Across evaluations
+
+| Evaluation | What's asked | Source |
+|---|---|---|
+| Proposal panel, Mar 2026 | References after the last slide, not counted in the slide limit | [presentation guidelines](../sources/2026-03-proposal-presentation-guidelines.txt) |
+| Proposal panel, Mar 2026 | Proposal section: References | proposal template (not in repo) |
+| Midsem, Aug 2026 | Appendix A: References, cited by number in the text | [midsem template](../sources/2026-08-midsem-report-template.txt), [report format guidelines](../sources/2026-08-report-format-guidelines.txt) |
 
 ## In the text
 

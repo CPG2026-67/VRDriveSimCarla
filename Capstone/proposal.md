@@ -15,7 +15,7 @@ Section order, taken from the department's proposal template (not kept in
 8. Work Plan
 9. Project Outcomes and Individual Roles
 10. Course Subjects (the courses the project draws on)
-11. References, in IEEE style ([`citations.md`](citations.md))
+11. References, in IEEE style ([`topics/references.md`](topics/references.md))
 
 ## The presentation
 
