@@ -6,7 +6,8 @@ to the VR pawn's hero car. Run the combined session from the repo root with
 
 On stock CARLA, `stock-session` runs `drive.py`: one window where you drive the
 hero with manual_control's keys (WASD, Esc to quit), with the feedback drawn as
-subtitles on top. The window can be resized, maximised or made full screen.
+subtitles on top. The window can be resized or maximised, and F11 toggles full
+screen.
 After the size holds for 0.3 s the camera is respawned at that size, so the
 picture is rendered at the window's resolution instead of stretched.
 

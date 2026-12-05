@@ -5,8 +5,8 @@ subtitles in the same window.
 
 Reuses World, HUD, KeyboardControl and CameraManager from the server's own
 manual_control.py, which `pixi run stock-session` copies to Temp/. Only the game
-loop is ours: the window can be resized or made full screen, and the camera is
-respawned at the new size so the picture is never stretched.
+loop is ours: the window can be resized or made full screen (F11), and the
+camera is respawned at the new size so the picture is never stretched.
 
 Usage: python drive.py --res 1280x720 -n 15 --duration 300
 """
@@ -22,6 +22,7 @@ from types import SimpleNamespace
 
 import carla
 import pygame
+from pygame._sdl2.video import Window
 
 import run_session
 from feedback import Subtitles
@@ -105,6 +106,10 @@ def main() -> None:
     pygame.init()
     pygame.display.set_mode(size, pygame.RESIZABLE)
     pygame.display.set_caption("Driving session")
+    # ponytail: _sdl2 is pygame's experimental API, but toggle_fullscreen() recreates
+    # the window and didn't restore its size on X11. This is SDL's desktop full screen.
+    window = Window.from_display_module()
+    fullscreen = False
     client = carla.Client(args.host, args.port)
     client.set_timeout(10.0)
     world_args = SimpleNamespace(
@@ -126,7 +131,15 @@ def main() -> None:
         changed_at = 0.0
         while True:
             clock.tick_busy_loop(60)
-            # parse_events reads the whole event queue, so resizes are found by polling.
+            # manual_control only acts on KEYUP, so taking KEYDOWN here costs it nothing.
+            for event in pygame.event.get(pygame.KEYDOWN):
+                if event.key == pygame.K_F11:
+                    fullscreen = not fullscreen
+                    if fullscreen:
+                        window.set_fullscreen(desktop=True)
+                    else:
+                        window.set_windowed()
+            # parse_events reads the rest of the queue, so resizes are found by polling.
             if controller.parse_events(client, world, clock, False):
                 return
             display = pygame.display.get_surface()
