@@ -13,6 +13,7 @@ Run modes:
 """
 
 import csv
+import threading
 import time
 import argparse
 from typing import List, Optional
@@ -21,7 +22,7 @@ from carla_connection import CarlaConnection
 from telemetry import get_player_telemetry
 from npc_comparison import get_npc_reference
 from event_detector import detect_events
-from feedback import FeedbackManager
+from feedback import FeedbackManager, Subtitles
 from report import build_report
 
 TICK_INTERVAL = 0.1  # seconds (100 ms)
@@ -31,7 +32,18 @@ LOG_PATH = "session_log.csv"
 # longer need to pass a single fixed NPC_RADIUS here.
 
 
-def main(argv: Optional[List[str]] = None) -> None:
+def main(
+    argv: Optional[List[str]] = None,
+    subtitles: Optional[Subtitles] = None,
+    stop: Optional[threading.Event] = None,
+) -> None:
+    """Runs one feedback session.
+
+    Args:
+        argv: Command line arguments, sys.argv when None.
+        subtitles: Where to show spoken lines instead of a window of their own.
+        stop: Ends the session early when set, e.g. when the driver window closes.
+    """
     parser = argparse.ArgumentParser(description="CARLA driving-behavior feedback system")
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=2000)
@@ -59,7 +71,9 @@ def main(argv: Optional[List[str]] = None) -> None:
     writer = None
 
     if not args.print_only:
-        feedback = FeedbackManager(use_voice=not args.no_voice, use_gui=not args.no_gui)
+        feedback = FeedbackManager(
+            use_voice=not args.no_voice, use_gui=not args.no_gui, subtitles=subtitles
+        )
         log_file = open(LOG_PATH, "w", newline="")
         writer = csv.DictWriter(log_file, fieldnames=[
             "timestamp", "player_speed", "npc_avg_speed",
@@ -72,7 +86,7 @@ def main(argv: Optional[List[str]] = None) -> None:
     print("[main] Starting session. Ctrl+C to stop early.")
 
     try:
-        while (time.time() - start_time) < args.duration:
+        while time.time() - start_time < args.duration and not (stop and stop.is_set()):
             tick_start = time.time()
 
             all_vehicles = connection.get_all_vehicles()
