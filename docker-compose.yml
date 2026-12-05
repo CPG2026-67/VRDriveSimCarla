@@ -5,6 +5,8 @@ services:
   stock:
     image: carlasim/carla:0.9.15
     profiles: ["stock"]
+    # 0.9.15 sometimes segfaults while starting.
+    restart: on-failure
     runtime: nvidia
     network_mode: host
     environment:

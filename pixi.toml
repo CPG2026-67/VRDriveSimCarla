@@ -29,7 +29,7 @@ stock-stop = "docker compose --profile stock rm -sf stock"
 carla = "==0.9.15"
 
 [feature.stock.tasks]
-stock-driver = "mkdir -p Temp && docker compose --profile stock cp stock:/home/carla/PythonAPI/examples/manual_control.py Temp/stock_manual_control.py && python Temp/stock_manual_control.py"
+stock-driver = "docker compose --profile stock ps --status running --services | grep -qx stock || (echo 'stock server is not running, run: pixi run stock-server' && false) && mkdir -p Temp && docker compose --profile stock cp stock:/home/carla/PythonAPI/examples/manual_control.py Temp/stock_manual_control.py && python Temp/stock_manual_control.py"
 stock-session = { cmd = "python run_session.py", cwd = "driving_feedback" }
 test = { cmd = "python -B test_feedback_pipeline.py", cwd = "driving_feedback" }
 
