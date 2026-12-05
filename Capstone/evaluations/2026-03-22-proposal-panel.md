@@ -49,6 +49,6 @@ because its sample pages name a real team:
 These are the team's own habits, not department rules.
 
 - We called this the "idea defending" round. Settle the idea with the mentor before building the slides.
-- Prepare to defend every slide in the questions; see [`defending-decisions.md`](../defending-decisions.md).
+- Prepare to defend every slide in the questions; see [`defense/panel-questions.md`](../defense/panel-questions.md).
 - Make the slides in Google Slides.
 - Put a Gantt chart on the work plan slide.

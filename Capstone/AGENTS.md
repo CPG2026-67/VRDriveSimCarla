@@ -19,6 +19,7 @@ by topic and evaluations only point at it.
 - `sources/`: department documents as received, named `YYYY-MM-short-name`, each with a `.txt` copy. Never edit these.
 - `topics/`: one page per thing a team produces. Requirement text lives here and nowhere else. Each page has an "Across evaluations" table with one row per thing an evaluation asks, and its source.
 - `evaluations/`: one page per evaluation, named `YYYY-MM-DD-short-name` (or `YYYY-MM` until the day is known). It holds the format, marks, what's new since the last evaluation, the order of slides or report sections, and team notes. Each item links to a topic instead of restating it.
+- `defense/`: team practice for the oral defense (questions to prepare for, how to back a decision). Applies to every evaluation, so it stays out of the topics and the matrix.
 - `README.md`: the topic-by-evaluation matrix, and the sources table.
 
 ## Sourcing
@@ -28,7 +29,7 @@ Every row, rule, number, deadline and format is either **official** or
 ideally the `.txt` copy. Team means the Source column says `team`, or it
 sits under an evaluation page's "Team notes" heading, or on a page that says
 at the top that it is team practice, like
-[`defending-decisions.md`](defending-decisions.md). Facts the team recorded
+[`defense/panel-questions.md`](defense/panel-questions.md). Facts the team recorded
 but no document states, such as marks and dates, say "(team record)". When
 nothing covers something, write "not in any source yet" and stop there. When
 a page and a source disagree, fix the page.

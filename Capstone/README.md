@@ -33,7 +33,7 @@ It is compulsory to have a faculty as a mentor (and some co-mentors are allowed 
 
 - [`evaluations/`](evaluations/): one short page per evaluation, named by date. Each gives the format, marks and what's new, and links to the topics it asks for.
 - [`topics/`](topics/): one page per thing a team produces (objectives, literature survey, work plan, references, ...), showing what each evaluation asks of it.
-- [`defending-decisions.md`](defending-decisions.md): how we prepare for skeptical panels (team practice, not a department rule).
+- [`defense/`](defense/): how we prepare for the oral defense in front of skeptical panels. Team practice, not department rules.
 
 ## What each evaluation asks for
 

@@ -1,4 +1,4 @@
-# Defending decisions
+# Panel questions
 
 This page is team practice, not a department rule. Nothing in `sources/`
 describes how panels question students. It records how we prepare for panels
