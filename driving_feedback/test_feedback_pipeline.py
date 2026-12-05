@@ -128,8 +128,8 @@ def test_worker_never_shortens_the_gap() -> None:
         while not speak.called and time.time() < deadline:
             time.sleep(0.01)
         time.sleep(0.05)  # let the worker update the quiet time
-    text = feedback.EVENT_MESSAGES["collision"]["text"]
-    assert manager._quiet_until >= start + len(text) / feedback.CHARS_PER_S + feedback.GAP_S
+    shortest = min(len(line) for line in feedback.EVENT_MESSAGES["collision"]["lines"])
+    assert manager._quiet_until >= start + shortest / feedback.CHARS_PER_S + feedback.GAP_S
 
 
 def run(manager: FeedbackManager, events: list, start: int, stop: int) -> None:
@@ -172,7 +172,19 @@ def test_lane_message_names_the_side() -> None:
         manager._show_popup = lambda title, text: texts.append(text)
         for tick in range(6):
             manager.handle_events(["lane_departure"], {"lane_offset": offset}, now=tick / 10)
-        assert texts == [f"Drifting {side}. Steer back to the lane center."], texts
+        other = "left" if side == "right" else "right"
+        assert len(texts) == 1 and side in texts[0] and other not in texts[0], texts
+
+
+def test_repeats_use_a_different_phrasing() -> None:
+    manager = FeedbackManager(use_voice=False, use_popup=False)
+    texts = []
+    manager._show_popup = lambda title, text: texts.append(text)
+    for second in range(0, 200, 20):  # past both the gap and the repeat cooldown
+        manager.handle_events(["collision"], now=second)
+        manager.handle_events([], now=second + 1)
+    assert len(texts) == 10
+    assert all(a != b for a, b in zip(texts, texts[1:])), texts
 
 
 def test_no_display_means_no_window() -> None:

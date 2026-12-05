@@ -9,6 +9,7 @@ import functools
 import math
 import os
 import queue
+import random
 import textwrap
 import threading
 import time
@@ -19,23 +20,39 @@ from typing import Callable
 EVENT_MESSAGES = {
     "collision": {
         "title": "COLLISION DETECTED",
-        "text": "Collision. Slow down and check around you.",
+        "lines": [
+            "Whoa, that was contact. Slow down and have a look around.",
+            "You hit something there. Ease off and check around you.",
+        ],
     },
     "lane_departure": {
         "title": "MAINTAIN YOUR LANE",
-        "text": "Drifting {side}. Steer back to the lane center.",
+        "lines": [
+            "You're drifting {side}, ease back into your lane.",
+            "Bit close to the {side} line there, bring it back to the middle.",
+            "Watch your lane, you're wandering to the {side}.",
+        ],
     },
     "overspeeding": {
         "title": "SLOW DOWN",
-        "text": "You are faster than the traffic around you. Ease off.",
+        "lines": [
+            "You're quicker than the traffic around you, ease off a little.",
+            "Easy on the gas, you're going faster than everyone else.",
+        ],
     },
     "aggressive_steering": {
         "title": "STEER SMOOTHLY",
-        "text": "Steer more gently at this speed.",
+        "lines": [
+            "Gentle on the wheel, smaller movements at this speed.",
+            "That was a sharp turn. Try to steer a bit more smoothly.",
+        ],
     },
     "harsh_braking": {
         "title": "BRAKE EARLIER",
-        "text": "Brake earlier and more gently.",
+        "lines": [
+            "That was a hard stop. Try braking a bit earlier next time.",
+            "Easy on the brakes, start slowing down sooner.",
+        ],
     },
 }
 
@@ -118,6 +135,7 @@ class FeedbackManager:
             except (ImportError, RuntimeError) as e:  # pygame.error is a RuntimeError
                 print(f"[FeedbackManager] No subtitle window: {e}")
         self._last_fired = {}
+        self._last_line = {}
         self._since = {}
         self._quiet_until = 0.0
         self._busy = False
@@ -209,7 +227,10 @@ class FeedbackManager:
         title = EVENT_MESSAGES[event]["title"]
         # Positive lane offset is right of center, see telemetry.get_lane_offset.
         side = "right" if (telemetry or {}).get("lane_offset", 0) > 0 else "left"
-        text = EVENT_MESSAGES[event]["text"].format(side=side)
+        # Never the same phrasing twice in a row, so repeats sound less canned.
+        lines = [x for x in EVENT_MESSAGES[event]["lines"] if x != self._last_line.get(event)]
+        self._last_line[event] = random.choice(lines)
+        text = self._last_line[event].format(side=side)
         self._last_fired[event] = now
         self._quiet_until = now + len(text) / CHARS_PER_S + GAP_S
         self._show_popup(title, text)
