@@ -31,9 +31,7 @@ It is compulsory to have a faculty as a mentor (and some co-mentors are allowed 
 
 ## Pages
 
-- [`evaluations.md`](evaluations.md): the stages (registration, proposal panel, midsem, end-sem) and what each one wants.
-- [`proposal.md`](proposal.md): proposal document sections and the panel presentation rules (slides, time limit, slide list).
-- [`report.md`](report.md): midsem report formatting and chapter structure.
+- [`evaluations/`](evaluations/): one short page per evaluation, named by date. Each gives the format, marks and what's new, and links to the topics it asks for.
 - [`topics/`](topics/): one page per thing a team produces (objectives, literature survey, work plan, references, ...), showing what each evaluation asks of it.
 - [`defending-decisions.md`](defending-decisions.md): how we prepare for skeptical panels (team practice, not a department rule).
 
