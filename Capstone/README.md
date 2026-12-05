@@ -35,6 +35,30 @@ It is compulsory to have a faculty as a mentor (and some co-mentors are allowed 
 - [`topics/`](topics/): one page per thing a team produces (objectives, literature survey, work plan, references, ...), showing what each evaluation asks of it.
 - [`defending-decisions.md`](defending-decisions.md): how we prepare for skeptical panels (team practice, not a department rule).
 
+## What each evaluation asks for
+
+Read a column to see what's due for one evaluation. Read a row to see where a
+topic keeps coming back.
+
+| Topic | [Proposal panel, 22 Mar 2026](evaluations/2026-03-22-proposal-panel.md) | [Midsem, Aug 2026](evaluations/2026-08-midsem.md) |
+|---|---|---|
+| [`overview-and-need`](topics/overview-and-need.md) | yes | yes |
+| [`literature-survey`](topics/literature-survey.md) | yes | yes |
+| [`problem-and-objectives`](topics/problem-and-objectives.md) | yes | yes |
+| [`assumptions-and-constraints`](topics/assumptions-and-constraints.md) | yes | yes |
+| [`methodology`](topics/methodology.md) | yes | yes |
+| [`requirements-and-tools`](topics/requirements-and-tools.md) | yes | yes |
+| [`cost-and-risk`](topics/cost-and-risk.md) |  | yes |
+| [`work-plan`](topics/work-plan.md) | yes | yes |
+| [`outcomes`](topics/outcomes.md) | yes | yes |
+| [`design`](topics/design.md) |  | yes |
+| [`team-and-roles`](topics/team-and-roles.md) | yes | yes |
+| [`references`](topics/references.md) | yes | yes |
+| [`report-formatting`](topics/report-formatting.md) |  | yes |
+
+Team and mentor registration came before the proposal panel (22 February
+2026, team record). The end-semester evaluation is not in any source yet.
+
 ## Sources
 
 The department's own documents are in [`sources/`](sources/), each with a
