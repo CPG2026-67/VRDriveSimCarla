@@ -90,6 +90,7 @@ def main() -> None:
     parser.add_argument("--port", type=int, default=2000)
     parser.add_argument("--duration", type=float, default=600, help="Session length in seconds")
     parser.add_argument("--no-voice", action="store_true")
+    parser.add_argument("--no-gui", action="store_true", help="No subtitle window")
     parser.add_argument("--print-only", action="store_true")
     args = parser.parse_args()
 
@@ -98,6 +99,8 @@ def main() -> None:
     ]
     if args.no_voice:
         feedback_args.append("--no-voice")
+    if args.no_gui:
+        feedback_args.append("--no-gui")
     if args.print_only:
         feedback_args.append("--print-only")
 

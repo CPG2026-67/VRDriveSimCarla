@@ -4,8 +4,11 @@ Turns detected events into a popup message and (optionally) speech.
 Voice uses pyttsx3, which runs fully offline (no API key / internet needed).
 """
 
+import collections
 import math
+import os
 import queue
+import textwrap
 import threading
 import time
 
@@ -38,12 +41,75 @@ GAP_S = 3.0  # silence after a line ends, so the driver can act on it
 REPEAT_S = 15.0  # the same advice is not repeated sooner than this
 HOLD_S = 0.5  # a condition must last 5 ticks before it is spoken; collisions are instant
 CHARS_PER_S = 15  # rough espeak speed at rate 200, for timing when the voice is off
+SHOW_S = 6.0  # how long the subtitle window keeps the current line up
+
+
+class SubtitleWindow:
+    """Shows each spoken line on the PC screen. The caller pumps it from its own loop.
+
+    Uses pygame, already installed for manual_control.py. Tk from conda-forge was
+    tried first, but its Linux build for Python 3.10 has no scalable fonts.
+    """
+
+    def __init__(self) -> None:
+        os.environ.setdefault("PYGAME_HIDE_SUPPORT_PROMPT", "1")
+        import pygame  # here, so text-only runs never open a window
+
+        self._pygame = pygame
+        pygame.display.init()
+        pygame.font.init()
+        self._screen = pygame.display.set_mode((900, 240))
+        pygame.display.set_caption("Driving instructor")
+        self._fonts = [pygame.font.Font(None, size) for size in (48, 34, 24)]
+        self._lines = collections.deque(maxlen=4)
+        self._current = None
+        self._shown_at = 0.0
+        self.pump()
+
+    def show(self, title: str, text: str) -> None:
+        """Puts a line up large and adds it to the recent list."""
+        self._lines.appendleft(f"{time.strftime('%H:%M:%S')}  {text}")
+        self._current = (title, text)
+        self._shown_at = time.time()
+
+    def pump(self) -> None:
+        """Redraws the window. Call it every tick from the thread that made it."""
+        if self._screen is None:
+            return
+        pg = self._pygame
+        if any(event.type == pg.QUIT for event in pg.event.get()):
+            pg.display.quit()
+            self._screen = None
+            return
+        if self._current and time.time() - self._shown_at > SHOW_S:
+            self._current = None
+
+        rows = []  # (font, colour, text)
+        if self._current:
+            title, text = self._current
+            rows.append((0, (255, 204, 0), title))
+            rows += [(1, (255, 255, 255), line) for line in textwrap.wrap(text, 48)]
+        rows += [(2, (140, 140, 140), line) for line in self._lines]
+
+        self._screen.fill((0, 0, 0))
+        y = 16
+        for font, colour, text in rows:
+            image = self._fonts[font].render(text, True, colour)
+            self._screen.blit(image, (20, y))
+            y += image.get_height() + 6
+        pg.display.flip()
 
 
 class FeedbackManager:
-    def __init__(self, use_voice=True, use_popup=True):
+    def __init__(self, use_voice=True, use_popup=True, use_gui=False):
         self.use_voice = use_voice
         self.use_popup = use_popup
+        self._window = None
+        if use_gui:
+            try:
+                self._window = SubtitleWindow()
+            except (ImportError, RuntimeError) as e:  # pygame.error is a RuntimeError
+                print(f"[FeedbackManager] No subtitle window: {e}")
         self._last_fired = {}
         self._since = {}
         self._quiet_until = 0.0
@@ -63,6 +129,8 @@ class FeedbackManager:
                 print(f"\n[FeedbackManager] VOICE OFF, text only: {self.voice_error}\n"
                       f"[FeedbackManager] On Linux install espeak-ng "
                       f"(sudo pacman -S espeak-ng, or sudo apt install espeak-ng).\n")
+                if self._window:
+                    self._window.show("VOICE OFF", f"Text only. {self.voice_error}")
 
     def _speech_worker(self) -> None:
         """Owns the speech engine, because runAndWait() blocks its thread."""
@@ -91,6 +159,8 @@ class FeedbackManager:
             telemetry: Player telemetry for this tick, used to word some messages.
             now: Current time in seconds; tests pass it in.
         """
+        if self._window:
+            self._window.pump()
         now = time.time() if now is None else now
         # Start time of each event that has been active on every tick since.
         self._since = {e: self._since.get(e, now) for e in events}
@@ -113,13 +183,15 @@ class FeedbackManager:
         self._last_fired[event] = now
         self._quiet_until = now + len(text) / CHARS_PER_S + GAP_S
         self._show_popup(title, text)
+        if self._window:
+            self._window.show(title, text)
         self._speak(text)
 
     def _show_popup(self, title: str, text: str) -> None:
         if not self.use_popup:
             return
-        # Console fallback popup. Swap this for a CARLA HUD draw_string call
-        # or an on-screen overlay once the simulator UI hook is wired up.
+        # The subtitle window is on the PC screen, not in the headset. Lines for
+        # the headset need the Unreal side, which this Python client can't draw on.
         print(f"\n⚠️  {title}\n   {text}\n")
 
     def _speak(self, text: str) -> None:

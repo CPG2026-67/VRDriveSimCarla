@@ -162,6 +162,15 @@ def test_lane_message_names_the_side() -> None:
         assert texts == [f"Drifting {side}. Steer back to the lane center."], texts
 
 
+def test_no_display_means_no_window() -> None:
+    pygame = mock.Mock()
+    pygame.display.init.side_effect = RuntimeError("No available video device")
+    with mock.patch.dict(sys.modules, {"pygame": pygame}):
+        manager = FeedbackManager(use_voice=False, use_popup=False, use_gui=True)
+    assert manager._window is None
+    manager.handle_events(["collision"], now=0)
+
+
 def test_most_serious_event_is_spoken_first() -> None:
     manager, said = spoken_lines()
     run(manager, ["harsh_braking", "overspeeding"], 0, 6)

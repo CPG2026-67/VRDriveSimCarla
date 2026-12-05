@@ -9,6 +9,7 @@ Run modes:
   python main.py                       # Full run: popup + voice + logging + report
   python main.py --duration 300        # 5-minute session
   python main.py --no-voice            # Popups only, no speech
+  python main.py --no-gui              # No subtitle window, e.g. without a display
 """
 
 import csv
@@ -37,6 +38,7 @@ def main(argv: Optional[List[str]] = None) -> None:
     parser.add_argument("--duration", type=float, default=600,
                          help="Session length in seconds (default 10 min)")
     parser.add_argument("--no-voice", action="store_true")
+    parser.add_argument("--no-gui", action="store_true", help="No subtitle window")
     parser.add_argument("--print-only", action="store_true",
                          help="Milestone-1 mode: just print telemetry, skip popup/voice/logging")
     args = parser.parse_args(argv)
@@ -57,7 +59,7 @@ def main(argv: Optional[List[str]] = None) -> None:
     writer = None
 
     if not args.print_only:
-        feedback = FeedbackManager(use_voice=not args.no_voice)
+        feedback = FeedbackManager(use_voice=not args.no_voice, use_gui=not args.no_gui)
         log_file = open(LOG_PATH, "w", newline="")
         writer = csv.DictWriter(log_file, fieldnames=[
             "timestamp", "player_speed", "npc_avg_speed",
