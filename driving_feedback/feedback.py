@@ -13,23 +13,23 @@ import time
 EVENT_MESSAGES = {
     "collision": {
         "title": "COLLISION DETECTED",
-        "text": "Contact with another object was detected.",
+        "text": "Collision. Slow down and check around you.",
     },
     "lane_departure": {
         "title": "MAINTAIN YOUR LANE",
-        "text": "You are drifting away from the lane center.",
+        "text": "Drifting {side}. Steer back to the lane center.",
     },
     "overspeeding": {
         "title": "SLOW DOWN",
-        "text": "You are driving significantly faster than nearby traffic.",
+        "text": "You are faster than the traffic around you. Ease off.",
     },
     "aggressive_steering": {
         "title": "STEER SMOOTHLY",
-        "text": "Your steering input is too sharp for the current speed.",
+        "text": "Steer more gently at this speed.",
     },
     "harsh_braking": {
         "title": "BRAKE EARLIER",
-        "text": "You are braking harder than necessary. Anticipate traffic sooner.",
+        "text": "Brake earlier and more gently.",
     },
 }
 
@@ -106,18 +106,21 @@ class FeedbackManager:
 
         if event != "collision" and (self._busy or now < self._quiet_until):
             return
-        message = EVENT_MESSAGES[event]
+        title = EVENT_MESSAGES[event]["title"]
+        # Positive lane offset is right of center, see telemetry.get_lane_offset.
+        side = "right" if (telemetry or {}).get("lane_offset", 0) > 0 else "left"
+        text = EVENT_MESSAGES[event]["text"].format(side=side)
         self._last_fired[event] = now
-        self._quiet_until = now + len(message["text"]) / CHARS_PER_S + GAP_S
-        self._show_popup(message)
-        self._speak(message["text"])
+        self._quiet_until = now + len(text) / CHARS_PER_S + GAP_S
+        self._show_popup(title, text)
+        self._speak(text)
 
-    def _show_popup(self, message):
+    def _show_popup(self, title: str, text: str) -> None:
         if not self.use_popup:
             return
         # Console fallback popup. Swap this for a CARLA HUD draw_string call
         # or an on-screen overlay once the simulator UI hook is wired up.
-        print(f"\n⚠️  {message['title']}\n   {message['text']}\n")
+        print(f"\n⚠️  {title}\n   {text}\n")
 
     def _speak(self, text: str) -> None:
         if not self.use_voice:

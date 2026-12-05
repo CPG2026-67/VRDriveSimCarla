@@ -129,7 +129,7 @@ def spoken_lines() -> tuple:
     """A text-only manager and the (title, time) of every line it speaks."""
     manager = FeedbackManager(use_voice=False, use_popup=False)
     said = []
-    manager._show_popup = lambda m: said.append((m["title"], max(manager._last_fired.values())))
+    manager._show_popup = lambda title, text: said.append((title, max(manager._last_fired.values())))
     return manager, said
 
 
@@ -150,6 +150,16 @@ def test_voice_is_paced() -> None:
     slow = [t for title, t in said if title == "SLOW DOWN"]
     assert len(slow) == 2 and slow[0] >= 4.0 + feedback.GAP_S, said
     assert slow[1] - slow[0] >= feedback.REPEAT_S, "repeated the same advice too soon"
+
+
+def test_lane_message_names_the_side() -> None:
+    for offset, side in [(0.8, "right"), (-0.8, "left")]:
+        manager = FeedbackManager(use_voice=False, use_popup=False)
+        texts = []
+        manager._show_popup = lambda title, text: texts.append(text)
+        for tick in range(6):
+            manager.handle_events(["lane_departure"], {"lane_offset": offset}, now=tick / 10)
+        assert texts == [f"Drifting {side}. Steer back to the lane center."], texts
 
 
 def test_most_serious_event_is_spoken_first() -> None:
